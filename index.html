@@ -1,1 +1,798 @@
 
+import { useEffect, useState } from "react";
+
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Menu,
+  X,
+  Sparkles,
+  MoveUpRight,
+  Globe,
+  Layers3,
+  Box,
+  Instagram,
+  Linkedin,
+  Dribbble,
+} from "lucide-react";
+
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
+
+const projects = [
+  {
+    number: "01",
+    name: "AETHER",
+    type: "BRAND IDENTITY / DIGITAL",
+    image:
+      "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=85",
+    color: "from-purple-900/40",
+  },
+  {
+    number: "02",
+    name: "MONOCHROME",
+    type: "WEB DESIGN / DEVELOPMENT",
+    image:
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
+    color: "from-blue-900/40",
+  },
+  {
+    number: "03",
+    name: "ORBIT",
+    type: "CREATIVE DIRECTION / 3D",
+    image:
+      "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1200&q=85",
+    color: "from-violet-900/40",
+  },
+];
+
+const services = [
+  {
+    number: "01",
+    title: "Digital Experience",
+    description:
+      "We create intuitive digital experiences that connect brands with people.",
+    icon: Globe,
+  },
+  {
+    number: "02",
+    title: "Creative Direction",
+    description:
+      "From the first idea to the final visual, we create distinctive brand worlds.",
+    icon: Sparkles,
+  },
+  {
+    number: "03",
+    title: "Web Development",
+    description:
+      "Beautiful, fast and responsive websites built with modern technology.",
+    icon: Layers3,
+  },
+  {
+    number: "04",
+    title: "3D & Motion",
+    description:
+      "Immersive visuals and motion experiences that make brands unforgettable.",
+    icon: Box,
+  },
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
+
+  const smoothX = useSpring(mouseX, {
+    stiffness: 80,
+    damping: 25,
+  });
+
+  const smoothY = useSpring(mouseY, {
+    stiffness: 80,
+    damping: 25,
+  });
+
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      mouseX.set(event.clientX - 180);
+      mouseY.set(event.clientY - 180);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [mouseX, mouseY]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-[#08080b] text-white">
+
+      {/* MOUSE LIGHT EFFECT */}
+
+      <motion.div
+        className="pointer-events-none fixed left-0 top-0 z-0 hidden h-[360px] w-[360px] rounded-full nova-glow md:block"
+        style={{
+          x: smoothX,
+          y: smoothY,
+        }}
+      />
+
+      {/* NAVBAR */}
+
+      <header className="fixed top-0 z-50 w-full border-b border-white/[0.07] bg-[#08080b]/75 backdrop-blur-2xl">
+
+        <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-6 md:px-12">
+
+          <a href="#home" className="group flex items-center gap-3">
+
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-300/40 bg-violet-500/10">
+              <span className="font-bold text-violet-300">N</span>
+            </div>
+
+            <span className="font-['Space_Grotesk'] text-xl font-bold tracking-[0.16em]">
+              NOVA<span className="text-violet-400">.</span>
+            </span>
+
+          </a>
+
+          <nav className="hidden items-center gap-10 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:flex">
+
+            <a className="nova-link hover:text-white" href="#home">Home</a>
+            <a className="nova-link hover:text-white" href="#about">About</a>
+            <a className="nova-link hover:text-white" href="#services">Services</a>
+            <a className="nova-link hover:text-white" href="#work">Projects</a>
+
+          </nav>
+
+          <a
+            href="#contact"
+            className="hidden items-center gap-3 rounded-full border border-white/20 px-6 py-3 text-[11px] uppercase tracking-widest transition-all hover:border-violet-400 hover:bg-violet-500/10 md:flex"
+          >
+            Let's Talk
+            <ArrowUpRight size={14} />
+          </a>
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 md:hidden"
+          >
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+
+        </div>
+
+        {/* MOBILE MENU */}
+
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="border-t border-white/10 bg-[#0c0b11] px-7 py-8 md:hidden"
+          >
+
+            <nav className="flex flex-col gap-7 text-sm uppercase tracking-widest">
+
+              {["Home", "About", "Services", "Projects", "Contact"].map(
+                (item) => (
+                  <a
+                    key={item}
+                    href={`#${item.toLowerCase()}`}
+                    onClick={closeMenu}
+                    className="text-white/70 transition hover:text-violet-300"
+                  >
+                    {item}
+                  </a>
+                )
+              )}
+
+            </nav>
+
+          </motion.div>
+        )}
+
+      </header>
+
+      <main>
+
+        {/* HERO */}
+
+        <section
+          id="home"
+          className="nova-grid relative flex min-h-[850px] items-center overflow-hidden px-6 pt-28 md:min-h-screen md:px-12"
+        >
+
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#08080b]" />
+
+          <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-10 lg:grid-cols-[1.2fr_.8fr]">
+
+            <div className="relative z-10">
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="mb-10 flex items-center gap-3"
+              >
+
+                <span className="h-[1px] w-9 bg-violet-400" />
+
+                <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
+                  Independent Creative Studio
+                </span>
+
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 45 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.15 }}
+                className="font-['Space_Grotesk'] text-[clamp(4.3rem,10vw,9.8rem)] font-semibold leading-[0.83] tracking-[-0.085em]"
+              >
+
+                WE MAKE
+                <br />
+
+                <span className="bg-gradient-to-r from-white via-violet-200 to-violet-500 bg-clip-text text-transparent">
+                  DIGITAL
+                </span>
+
+                <br />
+
+                <span className="flex items-center gap-4">
+                  MAGIC
+
+                  <span className="mb-2 inline-flex h-[clamp(40px,7vw,85px)] w-[clamp(40px,7vw,85px)] rotate-[-12deg] items-center justify-center rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-300">
+                    <Sparkles className="h-1/2 w-1/2" />
+                  </span>
+
+                </span>
+
+              </motion.h1>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8, duration: 1 }}
+                className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"
+              >
+
+                <p className="max-w-[360px] text-sm leading-7 text-white/45">
+                  We transform bold ideas into extraordinary digital
+                  experiences, meaningful identities and unforgettable
+                  visual stories.
+                </p>
+
+                <a
+                  href="#work"
+                  className="group flex w-fit items-center gap-4 rounded-full bg-white px-7 py-4 text-xs font-semibold uppercase tracking-wider text-black transition-all hover:bg-violet-300"
+                >
+                  Explore Our Work
+
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+
+                </a>
+
+              </motion.div>
+
+            </div>
+
+            {/* 3D ORB */}
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 1.5, ease: "easeOut" }}
+              className="relative mx-auto flex h-[350px] w-full max-w-[480px] items-center justify-center md:h-[550px]"
+            >
+
+              <div className="absolute h-[370px] w-[370px] rounded-full bg-violet-600/10 blur-[90px]" />
+
+              <div className="absolute h-[340px] w-[340px] rounded-full border border-violet-400/10 md:h-[470px] md:w-[470px]" />
+
+              <div className="absolute h-[280px] w-[280px] rounded-full border border-white/[0.07] md:h-[390px] md:w-[390px]" />
+
+              <div className="nova-orb relative h-[210px] w-[210px] rounded-full md:h-[300px] md:w-[300px]">
+                <div className="absolute left-[16%] top-[13%] h-[25%] w-[25%] rounded-full bg-white/40 blur-2xl" />
+              </div>
+
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{
+                  duration: 30,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute h-[320px] w-[320px] rounded-full border border-dashed border-violet-300/25 md:h-[440px] md:w-[440px]"
+              >
+                <div className="absolute -top-2 left-1/2 h-4 w-4 rounded-full bg-violet-300 shadow-[0_0_25px_#a78bfa]" />
+              </motion.div>
+
+              <div className="absolute bottom-6 right-2 rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl md:bottom-14">
+
+                <span className="text-[9px] uppercase tracking-[0.2em] text-white/40">
+                  Creative energy
+                </span>
+
+                <div className="mt-2 flex items-center gap-2">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-violet-400" />
+                  <span className="text-xs">Always evolving</span>
+                </div>
+
+              </div>
+
+            </motion.div>
+
+          </div>
+
+          <div className="absolute bottom-9 left-6 z-10 hidden items-center gap-3 text-[9px] uppercase tracking-[0.2em] text-white/30 md:flex md:left-12">
+            <ArrowDown size={13} />
+            Scroll to explore
+          </div>
+
+          <div className="absolute bottom-9 right-12 z-10 hidden text-[9px] uppercase tracking-[0.2em] text-white/30 md:block">
+            Yerevan · Available Worldwide
+          </div>
+
+        </section>
+
+        {/* MARQUEE */}
+
+        <div className="overflow-hidden border-y border-white/[0.07] py-7">
+
+          <div className="nova-marquee flex w-max items-center gap-12 whitespace-nowrap">
+
+            {[0, 1, 2, 3].map((item) => (
+              <div key={item} className="flex items-center gap-12">
+
+                {[
+                  "CREATIVE THINKING",
+                  "DIGITAL EXPERIENCES",
+                  "BOLD IDENTITIES",
+                  "FUTURE MINDED",
+                ].map((word) => (
+                  <span
+                    key={word}
+                    className="font-['Space_Grotesk'] text-2xl font-medium tracking-tight text-white/20 md:text-4xl"
+                  >
+                    {word}
+                    <span className="ml-12 text-violet-400">✳</span>
+                  </span>
+                ))}
+
+              </div>
+            ))}
+
+          </div>
+
+        </div>
+
+        {/* ABOUT */}
+
+        <section id="about" className="relative px-6 py-32 md:px-12 md:py-40">
+
+          <div className="mx-auto grid max-w-[1440px] gap-16 lg:grid-cols-[.7fr_1.3fr]">
+
+            <motion.div
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+
+              <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
+                01 / Who We Are
+              </span>
+
+              <p className="mt-5 text-sm leading-7 text-white/40">
+                A new perspective on digital creativity.
+              </p>
+
+            </motion.div>
+
+            <motion.div
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+
+              <h2 className="font-['Space_Grotesk'] text-3xl font-medium leading-[1.2] tracking-tight md:text-6xl">
+                We believe great design is not just about how things
+                <span className="text-violet-400"> look.</span>
+                <br />
+                It's about how they
+                <span className="text-white/35"> make you feel.</span>
+              </h2>
+
+              <p className="mt-9 max-w-xl text-sm leading-8 text-white/45">
+                NOVA is an independent creative studio focused on building
+                meaningful digital experiences. We combine strategy,
+                technology and imagination to help ambitious brands stand
+                out in an ever-changing digital world.
+              </p>
+
+              <a
+                href="#services"
+                className="mt-9 inline-flex items-center gap-3 border-b border-violet-400/40 pb-2 text-xs uppercase tracking-widest text-violet-300 transition hover:border-violet-300"
+              >
+                Discover our approach
+                <ArrowUpRight size={15} />
+              </a>
+
+            </motion.div>
+
+          </div>
+
+        </section>
+
+        {/* SERVICES */}
+
+        <section
+          id="services"
+          className="border-y border-white/[0.07] bg-[#0c0b11] px-6 py-28 md:px-12 md:py-36"
+        >
+
+          <div className="mx-auto max-w-[1440px]">
+
+            <div className="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+
+              <div>
+
+                <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
+                  02 / What We Do
+                </span>
+
+                <h2 className="mt-6 font-['Space_Grotesk'] text-5xl font-semibold tracking-tight md:text-7xl">
+                  Our <span className="text-white/30">Expertise.</span>
+                </h2>
+
+              </div>
+
+              <p className="max-w-[310px] text-sm leading-7 text-white/40">
+                We bring ideas to life through strategy, design,
+                development and technology.
+              </p>
+
+            </div>
+
+            <div className="border-t border-white/10">
+
+              {services.map((service) => {
+                const Icon = service.icon;
+
+                return (
+                  <motion.div
+                    key={service.number}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="group grid items-center gap-5 border-b border-white/10 py-9 transition-all hover:px-4 md:grid-cols-[70px_1fr_1fr_60px]"
+                  >
+
+                    <span className="text-xs text-white/30">
+                      {service.number}
+                    </span>
+
+                    <h3 className="font-['Space_Grotesk'] text-2xl font-medium tracking-tight transition-colors group-hover:text-violet-300 md:text-3xl">
+                      {service.title}
+                    </h3>
+
+                    <p className="max-w-sm text-sm leading-7 text-white/40">
+                      {service.description}
+                    </p>
+
+                    <div className="hidden h-12 w-12 items-center justify-center rounded-full border border-white/10 transition-all group-hover:border-violet-400 group-hover:bg-violet-500/10 md:flex">
+                      <Icon size={20} className="text-white/60 group-hover:text-violet-300" />
+                    </div>
+
+                  </motion.div>
+                );
+              })}
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* PROJECTS */}
+
+        <section id="work" className="px-6 py-32 md:px-12 md:py-40">
+
+          <div className="mx-auto max-w-[1440px]">
+
+            <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+
+              <div>
+
+                <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
+                  03 / Selected Work
+                </span>
+
+                <h2 className="mt-6 font-['Space_Grotesk'] text-5xl font-semibold tracking-tight md:text-7xl">
+                  Selected <span className="text-white/30">Projects.</span>
+                </h2>
+
+              </div>
+
+              <span className="text-xs text-white/40">
+                A selection of ideas brought to life.
+              </span>
+
+            </div>
+
+            <div className="grid gap-7 md:grid-cols-2">
+
+              {projects.map((project, index) => (
+                <motion.article
+                  key={project.number}
+                  initial={{ opacity: 0, y: 35 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: index * 0.1 }}
+                  className={`nova-card group overflow-hidden rounded-2xl border border-white/10 bg-[#101016] ${
+                    index === 0 ? "md:col-span-2" : ""
+                  }`}
+                >
+
+                  <div
+                    className={`relative overflow-hidden ${
+                      index === 0 ? "h-[400px] md:h-[550px]" : "h-[320px]"
+                    }`}
+                  >
+
+                    <img
+                      src={project.image}
+                      alt={`${project.name} creative project`}
+                      loading="lazy"
+                      className="h-full w-full object-cover opacity-70"
+                    />
+
+                    <div className={`absolute inset-0 bg-gradient-to-t ${project.color} via-transparent to-black/20`} />
+
+                    <div className="absolute left-7 top-7 rounded-full border border-white/20 bg-black/20 px-4 py-2 text-[10px] tracking-widest backdrop-blur-xl">
+                      PROJECT {project.number}
+                    </div>
+
+                    <a
+                      href="#contact"
+                      aria-label={`Discuss a project like ${project.name}`}
+                      className="absolute right-7 top-7 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/20 backdrop-blur-xl transition hover:bg-violet-500"
+                    >
+                      <ArrowUpRight size={20} />
+                    </a>
+
+                    <div className="absolute bottom-8 left-8">
+
+                      <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-white/60">
+                        {project.type}
+                      </p>
+
+                      <h3 className="font-['Space_Grotesk'] text-4xl font-semibold tracking-tight md:text-6xl">
+                        {project.name}
+                      </h3>
+
+                    </div>
+
+                  </div>
+
+                </motion.article>
+              ))}
+
+            </div>
+
+            <div className="mt-12 flex justify-center">
+
+              <a
+                href="#contact"
+                className="group flex items-center gap-5 rounded-full border border-white/20 px-8 py-5 text-xs uppercase tracking-widest transition hover:border-violet-400 hover:bg-violet-500/10"
+              >
+                Have a project in mind?
+
+                <MoveUpRight
+                  size={16}
+                  className="text-violet-300 transition group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* BIG STATEMENT */}
+
+        <section className="relative overflow-hidden border-y border-white/10 bg-[#0d0b13] px-6 py-32 text-center md:py-44">
+
+          <div className="absolute inset-0 nova-glow opacity-60" />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative mx-auto max-w-5xl"
+          >
+
+            <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
+              Think beyond ordinary
+            </span>
+
+            <h2 className="mt-9 font-['Space_Grotesk'] text-5xl font-semibold leading-[1.05] tracking-[-0.06em] md:text-8xl">
+              DON'T JUST
+              <br />
+
+              <span className="bg-gradient-to-r from-violet-300 via-white to-violet-500 bg-clip-text text-transparent">
+                FOLLOW
+              </span>
+
+              <br />
+
+              THE FUTURE.
+            </h2>
+
+            <p className="mx-auto mt-9 max-w-lg text-sm leading-7 text-white/40">
+              Create it. Challenge it. Make something people haven't
+              experienced before.
+            </p>
+
+          </motion.div>
+
+        </section>
+
+        {/* CONTACT */}
+
+        <section id="contact" className="px-6 py-32 md:px-12 md:py-40">
+
+          <div className="mx-auto max-w-[1440px]">
+
+            <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
+              04 / Get in touch
+            </span>
+
+            <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
+
+              <div>
+
+                <h2 className="font-['Space_Grotesk'] text-6xl font-semibold leading-[1.05] tracking-[-0.07em] md:text-8xl">
+                  LET'S MAKE
+                  <br />
+
+                  <span className="text-violet-400">SOMETHING</span>
+
+                  <br />
+
+                  GREAT.
+                </h2>
+
+                <a
+                  href="mailto:hello@novastudio.com"
+                  className="group mt-10 inline-flex items-center gap-5 border-b border-violet-400/40 pb-4 text-lg text-white/80 transition hover:text-violet-300 md:text-2xl"
+                >
+                  hello@novastudio.com
+
+                  <ArrowUpRight
+                    size={23}
+                    className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+
+                </a>
+
+              </div>
+
+              <div className="flex flex-col gap-7 lg:pb-4">
+
+                <div>
+
+                  <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-white/30">
+                    Location
+                  </p>
+
+                  <p className="text-sm text-white/70">
+                    Yerevan, Armenia
+                    <br />
+                    Working Worldwide
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-white/30">
+                    Availability
+                  </p>
+
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="h-2 w-2 rounded-full bg-violet-400" />
+                    Open for projects
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      {/* FOOTER */}
+
+      <footer className="border-t border-white/10 px-6 py-9 md:px-12">
+
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 md:flex-row md:items-center">
+
+          <a
+            href="#home"
+            className="font-['Space_Grotesk'] text-2xl font-bold tracking-[0.16em]"
+          >
+            NOVA<span className="text-violet-400">.</span>
+          </a>
+
+          <p className="text-[10px] uppercase tracking-[0.15em] text-white/30">
+            © {new Date().getFullYear()} NOVA Studio. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-5">
+
+            <a href="#contact" aria-label="Instagram" className="text-white/40 transition hover:text-violet-300">
+              <Instagram size={17} />
+            </a>
+
+            <a href="#contact" aria-label="LinkedIn" className="text-white/40 transition hover:text-violet-300">
+              <Linkedin size={17} />
+            </a>
+
+            <a href="#contact" aria-label="Dribbble" className="text-white/40 transition hover:text-violet-300">
+              <Dribbble size={17} />
+            </a>
+
+          </div>
+
+          <a
+            href="#home"
+            className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/40 transition hover:text-white"
+          >
+            Back to top
+            <ArrowUpRight size={13} />
+          </a>
+
+        </div>
+
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
+
