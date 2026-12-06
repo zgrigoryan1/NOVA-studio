@@ -102,11 +102,8 @@
     opacity: 0;
   }
 
-  .mouse-light.active {
-    opacity: 1;
-  }
+  .mouse-light.active { opacity: 1; }
 
-  /* Secondary smaller light for intensity */
   .mouse-light-core {
     position: fixed;
     top: 0;
@@ -128,9 +125,7 @@
     transition: opacity 0.4s ease;
   }
 
-  .mouse-light-core.active {
-    opacity: 1;
-  }
+  .mouse-light-core.active { opacity: 1; }
 
   /* ============================================
      CUSTOM CURSOR
@@ -166,10 +161,7 @@
                 transform 0.15s ease;
   }
 
-  body.cursor-hover .cursor-dot {
-    width: 0;
-    height: 0;
-  }
+  body.cursor-hover .cursor-dot { width: 0; height: 0; }
 
   body.cursor-hover .cursor-ring {
     width: 72px;
@@ -187,9 +179,7 @@
     border-color: transparent;
   }
 
-  body.cursor-text .cursor-dot {
-    opacity: 0;
-  }
+  body.cursor-text .cursor-dot { opacity: 0; }
 
   /* ============================================
      LIQUID GLASS NAVIGATION
@@ -234,12 +224,7 @@
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.08),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
     animation: sheen 8s ease-in-out infinite;
   }
 
@@ -413,10 +398,6 @@
     z-index: 3;
   }
 
-  .hero-top {
-    margin-bottom: 60px;
-  }
-
   .hero-grid {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -454,7 +435,6 @@
     50% { opacity: 0.5; transform: scale(1.3); }
   }
 
-  /* Main animated headline */
   .hero-headline {
     font-size: clamp(52px, 9vw, 128px);
     font-weight: 700;
@@ -484,14 +464,8 @@
   .hero-headline .word-line:nth-child(3) .word:nth-child(1) { animation-delay: 0.85s; }
 
   @keyframes wordReveal {
-    0% {
-      transform: translateY(110%) rotate(5deg);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0) rotate(0deg);
-      opacity: 1;
-    }
+    0% { transform: translateY(110%) rotate(5deg); opacity: 0; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 1; }
   }
 
   .hero-headline .magic-word {
@@ -503,17 +477,11 @@
     position: relative;
   }
 
-  /* Shimmer effect on "MAGIC" */
   .hero-headline .magic-word::after {
     content: "MAGIC.";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      110deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.6) 50%,
-      transparent 70%
-    );
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -526,7 +494,6 @@
     100% { background-position: -200% 0; }
   }
 
-  /* Floating star decorations around headline */
   .hero-deco {
     position: absolute;
     color: var(--accent);
@@ -547,21 +514,8 @@
     animation-fill-mode: forwards, none;
   }
 
-  .hero-deco.d2 {
-    bottom: 40px;
-    left: 5%;
-    animation-delay: 1.4s;
-    font-size: 20px;
-    color: var(--accent-2);
-  }
-
-  .hero-deco.d3 {
-    top: 50%;
-    right: -2%;
-    animation-delay: 1.6s;
-    font-size: 24px;
-    color: var(--accent-3);
-  }
+  .hero-deco.d2 { bottom: 40px; left: 5%; animation-delay: 1.4s; font-size: 20px; color: var(--accent-2); }
+  .hero-deco.d3 { top: 50%; right: -2%; animation-delay: 1.6s; font-size: 24px; color: var(--accent-3); }
 
   @keyframes decoIn {
     from { opacity: 0; transform: scale(0) rotate(-180deg); }
@@ -688,7 +642,6 @@
   .marquee-item.outline {
     color: transparent;
     -webkit-text-stroke: 1.5px var(--text);
-    text-stroke: 1.5px var(--text);
   }
 
   .marquee-item.gradient {
@@ -719,9 +672,7 @@
     place-items: center;
   }
 
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
 
   /* ============================================
      THREE.JS 3D CONTAINER
@@ -767,10 +718,7 @@
     letter-spacing: 0.05em;
   }
 
-  .visual-tag strong {
-    color: var(--text);
-    font-weight: 500;
-  }
+  .visual-tag strong { color: var(--text); font-weight: 500; }
 
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; }
@@ -801,10 +749,7 @@
     font-weight: 500;
   }
 
-  .section-head h2 {
-    font-size: clamp(32px, 4.5vw, 56px);
-    margin-bottom: 18px;
-  }
+  .section-head h2 { font-size: clamp(32px, 4.5vw, 56px); margin-bottom: 18px; }
 
   .section-head p {
     font-size: 16px;
@@ -842,9 +787,7 @@
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .project-card:hover .project-thumb {
-    transform: scale(1.08);
-  }
+  .project-card:hover .project-thumb { transform: scale(1.08); }
 
   .project-thumb-1 { background: linear-gradient(135deg, #b14bff 0%, #5b8cff 100%); }
   .project-thumb-2 { background: linear-gradient(135deg, #ff6b6b 0%, #ffa94d 100%); }
@@ -1141,7 +1084,7 @@
   }
 
   /* ============================================
-     ABOUT
+     ABOUT SECTION - WITH 3D TILT CARD
      ============================================ */
   .about-grid {
     display: grid;
@@ -1150,44 +1093,165 @@
     align-items: center;
   }
 
-  .about-visual {
+  /* 3D Tilt Card (adapted for dark theme) */
+  .tilt-card-wrapper {
+    perspective: 1500px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
     position: relative;
-    aspect-ratio: 1;
-    border-radius: var(--radius);
-    background: linear-gradient(135deg, rgba(177, 75, 255, 0.15), rgba(91, 140, 255, 0.1));
-    border: 1px solid var(--border);
-    overflow: hidden;
-    display: grid;
-    place-items: center;
   }
 
-  .about-visual::before {
+  .tilt-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      0 8px 24px rgba(0, 0, 0, 0.2);
+    transform-style: preserve-3d;
+    transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    overflow: hidden;
+  }
+
+  .tilt-card::before {
     content: "";
     position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: var(--gradient);
-    filter: blur(80px);
-    opacity: 0.5;
-    animation: drift 12s ease-in-out infinite;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(177, 75, 255, 0.15), transparent 60%);
+    border-radius: 32px;
+    pointer-events: none;
   }
 
-  @keyframes drift {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(40px, -30px); }
+  .tilt-card:hover {
+    box-shadow:
+      0 40px 80px rgba(177, 75, 255, 0.25),
+      0 20px 40px rgba(91, 140, 255, 0.15);
   }
 
-  .about-big-text {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 140px;
-    font-weight: 700;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .logo-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(60px);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tilt-logo-mark {
+    width: 60%;
+    height: 60%;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #b14bff 0%, #5b8cff 50%, #ff6b6b 100%);
     position: relative;
-    z-index: 1;
+    box-shadow:
+      0 20px 60px rgba(177, 75, 255, 0.4),
+      0 10px 30px rgba(91, 140, 255, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tilt-logo-mark::after {
+    content: "N";
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(90px, 15vw, 140px);
+    color: white;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .tilt-card:hover .tilt-logo-mark {
+    box-shadow:
+      0 30px 80px rgba(177, 75, 255, 0.5),
+      0 15px 40px rgba(91, 140, 255, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Glossy overlay that follows mouse */
+  .card-gloss {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--gloss-x, 50%) var(--gloss-y, 50%),
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0) 50%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    border-radius: 32px;
+    transform: translateZ(2px);
+  }
+
+  .tilt-card:hover .card-gloss { opacity: 1; }
+
+  /* Dynamic shadow under card */
+  .card-shadow {
+    position: absolute;
+    bottom: -50px;
+    left: 10%;
+    right: 10%;
+    height: 80px;
+    background: radial-gradient(ellipse at center, rgba(177, 75, 255, 0.3) 0%, transparent 70%);
+    filter: blur(25px);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  .tilt-card-wrapper:hover .card-shadow {
+    opacity: 0.8;
+    transform: translateY(10px) scale(0.95);
+  }
+
+  /* Floating label on tilt card */
+  .tilt-label {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+    pointer-events: none;
+    transform: translateZ(40px);
+  }
+
+  .tilt-label-tag {
+    padding: 8px 14px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tilt-label-tag strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-text h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 20px;
+  }
+
+  .about-text > p {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin-bottom: 14px;
   }
 
   .about-stats {
@@ -1229,7 +1293,18 @@
 
   @media (max-width: 960px) {
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .about-big-text { font-size: 90px; }
+    .tilt-card-wrapper { max-width: 380px; }
+  }
+
+  @media (max-width: 480px) {
+    .tilt-card-wrapper { max-width: 300px; }
+  }
+
+  /* Touch device adjustments */
+  @media (hover: none) {
+    .tilt-card {
+      transform: none !important;
+    }
   }
 
   /* ============================================
@@ -1301,10 +1376,7 @@
     align-items: start;
   }
 
-  .contact-info h2 {
-    font-size: clamp(32px, 4vw, 48px);
-    margin-bottom: 20px;
-  }
+  .contact-info h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 20px; }
 
   .contact-info > p {
     color: var(--text-dim);
@@ -1465,9 +1537,7 @@
     animation: spin 0.8s linear infinite;
   }
 
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   .form-success {
     position: absolute;
@@ -1572,10 +1642,7 @@
     font-size: 12.5px;
   }
 
-  .social-links {
-    display: flex;
-    gap: 10px;
-  }
+  .social-links { display: flex; gap: 10px; }
 
   .social-links a {
     width: 36px;
@@ -1673,7 +1740,6 @@
             Available for new projects · 2026
           </div>
 
-          <!-- Animated headline: WE MAKE DIGITAL MAGIC. -->
           <h1 class="hero-headline">
             <span class="word-line">
               <span class="word">We</span>
@@ -1687,7 +1753,6 @@
             </span>
           </h1>
 
-          <!-- Floating decorative stars -->
           <span class="hero-deco d1">✦</span>
           <span class="hero-deco d2">✧</span>
           <span class="hero-deco d3">✦</span>
@@ -1717,7 +1782,6 @@
          ============================================ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <!-- First set -->
         <span class="marquee-item">Brand Identity</span>
         <span class="marquee-sep"></span>
         <span class="marquee-item outline">Web Design</span>
@@ -1731,7 +1795,6 @@
         <span class="marquee-item gradient">Creative Direction</span>
         <span class="marquee-sep star">✦</span>
 
-        <!-- Duplicate for seamless loop -->
         <span class="marquee-item">Brand Identity</span>
         <span class="marquee-sep"></span>
         <span class="marquee-item outline">Web Design</span>
@@ -1760,7 +1823,6 @@
         <span class="marquee-item gradient">Interaction</span>
         <span class="marquee-sep"></span>
 
-        <!-- Duplicate -->
         <span class="marquee-item outline">Strategy</span>
         <span class="marquee-sep star">✦</span>
         <span class="marquee-item">UX Research</span>
@@ -1908,23 +1970,33 @@
   </section>
 
   <!-- ============================================
-       ABOUT
+       ABOUT - WITH 3D TILT CARD
        ============================================ -->
   <section class="section" id="about">
     <div class="container">
       <div class="about-grid">
-        <div class="about-visual reveal">
-          <div class="about-big-text">N°</div>
+        <!-- 3D Tilt Card with N Logo -->
+        <div class="tilt-card-wrapper reveal">
+          <div class="tilt-card" id="tiltCard">
+            <div class="logo-container">
+              <div class="tilt-logo-mark"></div>
+            </div>
+            <div class="card-gloss" id="cardGloss"></div>
+            <div class="tilt-label">
+              <span class="tilt-label-tag"><strong>Interactive</strong> · Hover me</span>
+              <span class="tilt-label-tag">3D Tilt</span>
+            </div>
+          </div>
+          <div class="card-shadow"></div>
         </div>
+
         <div class="about-text reveal">
           <span class="section-tag">About the Studio</span>
-          <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 20px;">
-            A small team with big ideas and sharper execution.
-          </h2>
-          <p style="color: var(--text-dim); font-size: 15px; margin-bottom: 14px;">
+          <h2>A small team with big ideas and sharper execution.</h2>
+          <p>
             NOVA is an independent creative studio founded in 2021. We partner with founders, marketers and product teams to design brands and digital products that feel considered, confident, and unmistakably theirs.
           </p>
-          <p style="color: var(--text-dim); font-size: 15px;">
+          <p>
             We believe great design is a conversation — between form and function, between brand and audience. Every pixel, every word, every interaction is an opportunity to say something worth hearing.
           </p>
           <div class="about-stats">
@@ -2119,7 +2191,6 @@
   let coreY = mouseY;
   let isActive = false;
 
-  // Activate on first move
   window.addEventListener('mousemove', (e) => {
     if (!isActive) {
       light.classList.add('active');
@@ -2128,16 +2199,13 @@
     }
     mouseX = e.clientX;
     mouseY = e.clientY;
-  }, { once: false });
+  });
 
-  // Smooth animation loop
   function animate() {
-    // Outer light - slower, softer follow
     lightX += (mouseX - lightX) * 0.08;
     lightY += (mouseY - lightY) * 0.08;
     light.style.transform = `translate(${lightX}px, ${lightY}px) translate(-50%, -50%)`;
 
-    // Core light - faster, tighter follow
     coreX += (mouseX - coreX) * 0.18;
     coreY += (mouseY - coreY) * 0.18;
     lightCore.style.transform = `translate(${coreX}px, ${coreY}px) translate(-50%, -50%)`;
@@ -2146,7 +2214,6 @@
   }
   animate();
 
-  // Hide when leaving window
   document.addEventListener('mouseleave', () => {
     light.classList.remove('active');
     lightCore.classList.remove('active');
@@ -2193,7 +2260,7 @@
   }
   animateRing();
 
-  const hoverSelectors = 'a, button, .project-card, .service-card, .feature-card, .stat';
+  const hoverSelectors = 'a, button, .project-card, .service-card, .feature-card, .stat, .tilt-card';
   document.querySelectorAll(hoverSelectors).forEach(el => {
     el.addEventListener('mouseenter', () => {
       document.body.classList.add('cursor-hover');
@@ -2278,7 +2345,7 @@
 })();
 
 /* ============================================
-   THREE.JS - REAL 3D OBJECT
+   THREE.JS - REAL 3D OBJECT (Hero)
    ============================================ */
 (() => {
   const canvas = document.getElementById('three-canvas');
@@ -2421,6 +2488,80 @@
     renderer.setSize(w, h, false);
   }
   window.addEventListener('resize', onResize);
+})();
+
+/* ============================================
+   3D TILT CARD - ABOUT SECTION
+   ============================================ */
+(() => {
+  const card = document.getElementById('tiltCard');
+  const gloss = document.getElementById('cardGloss');
+  if (!card) return;
+
+  const isTouchDevice = 'ontouchstart' in window || window.matchMedia('(hover: none)').matches;
+  if (isTouchDevice) return;
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let isHovering = false;
+  let glossX = 50;
+  let glossY = 50;
+  let currentGlossX = 50;
+  let currentGlossY = 50;
+
+  const maxRotation = 15;
+  const smoothing = 0.1;
+  const glossSmoothing = 0.15;
+
+  card.addEventListener('mousemove', (e) => {
+    if (!isHovering) isHovering = true;
+
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    mouseX = (x - 0.5) * 2;
+    mouseY = (y - 0.5) * 2;
+
+    // Gloss position (0-100%)
+    glossX = x * 100;
+    glossY = y * 100;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    isHovering = false;
+    mouseX = 0;
+    mouseY = 0;
+  });
+
+  function animate() {
+    currentX += (mouseX - currentX) * smoothing;
+    currentY += (mouseY - currentY) * smoothing;
+    currentGlossX += (glossX - currentGlossX) * glossSmoothing;
+    currentGlossY += (glossY - currentGlossY) * glossSmoothing;
+
+    const rotateY = currentX * maxRotation;
+    const rotateX = -currentY * maxRotation;
+    const scale = isHovering ? 1.03 : 1;
+
+    card.style.transform = `
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      scale3d(${scale}, ${scale}, 1)
+    `;
+
+    // Update gloss position
+    if (gloss) {
+      gloss.style.setProperty('--gloss-x', currentGlossX + '%');
+      gloss.style.setProperty('--gloss-y', currentGlossY + '%');
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
 })();
 
 /* ============================================
