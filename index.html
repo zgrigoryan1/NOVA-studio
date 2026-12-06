@@ -57,6 +57,216 @@
   .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
   @media (max-width: 960px) { a, button { cursor: pointer; } }
 
+  /* ============================================
+     LOADING SCREEN - 3D "N" SPINNING
+     ============================================ */
+  .loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 40px;
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+    overflow: hidden;
+  }
+
+  .loader-overlay::before {
+    content: "";
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(177, 75, 255, 0.15) 0%, transparent 60%);
+    animation: loaderPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes loaderPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .loader-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* 3D N Loader - Pyramid-style spinning */
+  .n-loader {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: block;
+    transform-style: preserve-3d;
+    transform: rotateX(-18deg);
+    z-index: 2;
+  }
+
+  .n-loader .n-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: spinN 3.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
+  @keyframes spinN {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+
+  .n-loader .n-face {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: 50%;
+    left: 50%;
+    margin: -65px 0 0 -65px;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 84px;
+    color: white;
+    border-radius: 22px;
+    backface-visibility: visible;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 10px 40px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .n-loader .n-face.face1 {
+    transform: rotateY(0deg) translateZ(65px);
+    background: conic-gradient(from 0deg, #b14bff, #5b8cff, #ff6b6b, #b14bff);
+  }
+
+  .n-loader .n-face.face2 {
+    transform: rotateY(90deg) translateZ(65px);
+    background: conic-gradient(from 90deg, #5b8cff, #ff6b6b, #b14bff, #5b8cff);
+  }
+
+  .n-loader .n-face.face3 {
+    transform: rotateY(180deg) translateZ(65px);
+    background: conic-gradient(from 180deg, #ff6b6b, #b14bff, #5b8cff, #ff6b6b);
+  }
+
+  .n-loader .n-face.face4 {
+    transform: rotateY(270deg) translateZ(65px);
+    background: conic-gradient(from 270deg, #4ade80, #5b8cff, #b14bff, #4ade80);
+  }
+
+  /* Top and bottom caps */
+  .n-loader .n-face.face-top {
+    transform: rotateX(90deg) translateZ(65px);
+    background: linear-gradient(135deg, #b14bff, #5b8cff);
+    font-size: 40px;
+  }
+
+  .n-loader .n-face.face-bottom {
+    transform: rotateX(-90deg) translateZ(65px);
+    background: linear-gradient(135deg, #5b8cff, #ff6b6b);
+    font-size: 40px;
+  }
+
+  /* Shadow under the spinning N */
+  .n-loader .n-shadow {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    top: 50%;
+    left: 50%;
+    margin: -70px 0 0 -70px;
+    background: radial-gradient(circle, rgba(177, 75, 255, 0.7) 0%, rgba(91, 140, 255, 0.3) 40%, transparent 70%);
+    transform: rotateX(90deg) translateZ(-90px);
+    filter: blur(18px);
+    animation: shadowPulse 3.5s ease-in-out infinite;
+  }
+
+  @keyframes shadowPulse {
+    0%, 100% { opacity: 0.7; transform: rotateX(90deg) translateZ(-90px) scale(1); }
+    50% { opacity: 1; transform: rotateX(90deg) translateZ(-90px) scale(1.1); }
+  }
+
+  /* Loader text */
+  .loader-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .loader-text .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .loader-text .tagline {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: taglineFade 2s ease-in-out infinite;
+  }
+
+  @keyframes taglineFade {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Loader progress bar */
+  .loader-progress {
+    position: relative;
+    z-index: 2;
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .loader-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: var(--gradient);
+    border-radius: 2px;
+    animation: progressFill 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    box-shadow: 0 0 10px rgba(177, 75, 255, 0.6);
+  }
+
+  @keyframes progressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  /* Responsive loader */
+  @media (max-width: 600px) {
+    .n-loader { width: 160px; height: 160px; }
+    .n-loader .n-face { width: 100px; height: 100px; margin: -50px 0 0 -50px; font-size: 64px; border-radius: 18px; }
+    .n-loader .n-face.face1 { transform: rotateY(0deg) translateZ(50px); }
+    .n-loader .n-face.face2 { transform: rotateY(90deg) translateZ(50px); }
+    .n-loader .n-face.face3 { transform: rotateY(180deg) translateZ(50px); }
+    .n-loader .n-face.face4 { transform: rotateY(270deg) translateZ(50px); }
+    .n-loader .n-face.face-top { transform: rotateX(90deg) translateZ(50px); }
+    .n-loader .n-face.face-bottom { transform: rotateX(-90deg) translateZ(50px); }
+    .n-loader .n-shadow { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
+  }
+
   /* Mouse light */
   .mouse-light {
     position: fixed; top: 0; left: 0; width: 700px; height: 700px;
@@ -228,325 +438,58 @@
   .section-head h2 { font-size: clamp(32px, 4.5vw, 56px); margin-bottom: 18px; }
   .section-head p { font-size: 16px; color: var(--text-dim); max-width: 600px; }
 
-  /* ============================================
-     ORBITAL 3D CAROUSEL
-     ============================================ */
-  .carousel-section {
-    padding: 120px 0 140px;
-    position: relative;
-    z-index: 3;
-    overflow: hidden;
-  }
-
-  .carousel-section::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 1200px;
-    height: 1200px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(177, 75, 255, 0.12) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .carousel-stage {
-    position: relative;
-    width: 100%;
-    height: 560px;
-    perspective: 1600px;
-    perspective-origin: 50% 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-  }
-
-  /* Orbit rings (decorative) */
-  .orbit-ring {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    transform: translate(-50%, -50%) rotateX(75deg);
-    pointer-events: none;
-  }
-
+  /* Orbital 3D Carousel */
+  .carousel-section { padding: 120px 0 140px; position: relative; z-index: 3; overflow: hidden; }
+  .carousel-section::before { content: ""; position: absolute; top: 50%; left: 50%; width: 1200px; height: 1200px; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(177, 75, 255, 0.12) 0%, transparent 60%); pointer-events: none; z-index: 0; }
+  .carousel-stage { position: relative; width: 100%; height: 560px; perspective: 1600px; perspective-origin: 50% 50%; display: flex; align-items: center; justify-content: center; margin-top: 20px; }
+  .orbit-ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.05); transform: translate(-50%, -50%) rotateX(75deg); pointer-events: none; }
   .orbit-ring.r1 { width: 900px; height: 900px; border-color: rgba(177, 75, 255, 0.08); }
   .orbit-ring.r2 { width: 1100px; height: 1100px; border-color: rgba(91, 140, 255, 0.06); }
   .orbit-ring.r3 { width: 700px; height: 700px; border-color: rgba(255, 107, 107, 0.06); }
-
-  /* Orbiting particles */
-  .orbit-particle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 20px var(--accent);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-
+  .orbit-particle { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 20px var(--accent); transform: translate(-50%, -50%); pointer-events: none; }
   .orbit-particle.p1 { animation: orbitMove1 12s linear infinite; }
   .orbit-particle.p2 { animation: orbitMove2 18s linear infinite; background: var(--accent-2); box-shadow: 0 0 20px var(--accent-2); }
   .orbit-particle.p3 { animation: orbitMove3 24s linear infinite; background: var(--accent-3); box-shadow: 0 0 20px var(--accent-3); }
+  @keyframes orbitMove1 { from { transform: translate(-50%, -50%) rotate(0deg) translateX(450px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(450px) rotate(-360deg); } }
+  @keyframes orbitMove2 { from { transform: translate(-50%, -50%) rotate(0deg) translateX(550px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg) translateX(550px) rotate(360deg); } }
+  @keyframes orbitMove3 { from { transform: translate(-50%, -50%) rotate(0deg) translateX(350px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(350px) rotate(-360deg); } }
 
-  @keyframes orbitMove1 {
-    from { transform: translate(-50%, -50%) rotate(0deg) translateX(450px) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg) translateX(450px) rotate(-360deg); }
-  }
-  @keyframes orbitMove2 {
-    from { transform: translate(-50%, -50%) rotate(0deg) translateX(550px) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(-360deg) translateX(550px) rotate(360deg); }
-  }
-  @keyframes orbitMove3 {
-    from { transform: translate(-50%, -50%) rotate(0deg) translateX(350px) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg) translateX(350px) rotate(-360deg); }
-  }
-
-  /* Carousel container */
-  .carousel {
-    position: relative;
-    width: 340px;
-    height: 460px;
-    transform-style: preserve-3d;
-    transition: transform 0.1s linear;
-  }
-
-  .carousel-card {
-    position: absolute;
-    inset: 0;
-    border-radius: 24px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    cursor: none;
-    transition: filter 0.4s ease, opacity 0.4s ease;
-    backface-visibility: hidden;
-    will-change: transform;
-  }
-
-  @media (max-width: 960px) {
-    .carousel-card { cursor: pointer; }
-  }
-
-  .carousel-card-inner {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .carousel-card:hover .carousel-card-inner {
-    transform: scale(1.03);
-  }
-
-  .carousel-card-thumb {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .carousel-card:hover .carousel-card-thumb {
-    transform: scale(1.08);
-  }
-
-  .carousel-card-thumb::before,
-  .carousel-card-thumb::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.18);
-    filter: blur(40px);
-  }
-
+  .carousel { position: relative; width: 340px; height: 460px; transform-style: preserve-3d; transition: transform 0.1s linear; }
+  .carousel-card { position: absolute; inset: 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); cursor: none; transition: filter 0.4s ease, opacity 0.4s ease; backface-visibility: hidden; will-change: transform; }
+  @media (max-width: 960px) { .carousel-card { cursor: pointer; } }
+  .carousel-card-inner { position: absolute; inset: 0; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .carousel-card:hover .carousel-card-inner { transform: scale(1.03); }
+  .carousel-card-thumb { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .carousel-card:hover .carousel-card-thumb { transform: scale(1.08); }
+  .carousel-card-thumb::before, .carousel-card-thumb::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.18); filter: blur(40px); }
   .carousel-card-thumb::before { width: 240px; height: 240px; top: -60px; right: -60px; }
   .carousel-card-thumb::after { width: 180px; height: 180px; bottom: -40px; left: -40px; }
-
   .thumb-1 { background: linear-gradient(135deg, #b14bff 0%, #5b8cff 100%); }
   .thumb-2 { background: linear-gradient(135deg, #ff6b6b 0%, #ffa94d 100%); }
   .thumb-3 { background: linear-gradient(135deg, #4ade80 0%, #5b8cff 100%); }
   .thumb-4 { background: linear-gradient(135deg, #5b8cff 0%, #b14bff 100%); }
+  .carousel-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.3) 50%, transparent 100%); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .carousel-card-category { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .carousel-card-title { font-size: 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: white; }
+  .carousel-card-arrow { position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); display: grid; place-items: center; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); border: 1px solid rgba(255, 255, 255, 0.15); color: white; }
+  .carousel-card:hover .carousel-card-arrow { background: var(--text); color: var(--bg); transform: rotate(-45deg) scale(1.1); }
+  .carousel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(177, 75, 255, 0.4), rgba(91, 140, 255, 0.2) 50%, transparent 80%); display: grid; place-items: center; pointer-events: none; z-index: 0; animation: centerPulse 4s ease-in-out infinite; }
+  .carousel-center::before { content: ""; position: absolute; inset: -20px; border-radius: 50%; border: 1px solid rgba(177, 75, 255, 0.2); animation: centerRing 6s linear infinite; }
+  .carousel-center::after { content: "N"; font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  @keyframes centerPulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; } 50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } }
+  @keyframes centerRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-  .carousel-card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.3) 50%, transparent 100%);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
+  .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 40px; }
+  .carousel-btn { width: 56px; height: 56px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 20px; display: grid; place-items: center; transition: all 0.3s ease; cursor: none; }
+  @media (max-width: 960px) { .carousel-btn { cursor: pointer; } }
+  .carousel-btn:hover { background: var(--gradient); border-color: transparent; transform: scale(1.08); box-shadow: 0 10px 30px rgba(177, 75, 255, 0.4); }
+  .carousel-indicators { display: flex; gap: 8px; align-items: center; }
+  .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); transition: all 0.4s ease; cursor: none; border: none; padding: 0; }
+  @media (max-width: 960px) { .carousel-dot { cursor: pointer; } }
+  .carousel-dot.active { width: 32px; border-radius: 4px; background: var(--gradient); box-shadow: 0 0 16px rgba(177, 75, 255, 0.6); }
+  .carousel-status { text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
+  .carousel-status strong { color: var(--text); font-weight: 500; font-family: 'Space Grotesk', sans-serif; font-size: 15px; letter-spacing: 0; text-transform: none; }
 
-  .carousel-card-category {
-    font-size: 11.5px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .carousel-card-title {
-    font-size: 24px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    color: white;
-  }
-
-  .carousel-card-arrow {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    display: grid;
-    place-items: center;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: white;
-  }
-
-  .carousel-card:hover .carousel-card-arrow {
-    background: var(--text);
-    color: var(--bg);
-    transform: rotate(-45deg) scale(1.1);
-  }
-
-  /* Center pillar (decorative) */
-  .carousel-center {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(177, 75, 255, 0.4), rgba(91, 140, 255, 0.2) 50%, transparent 80%);
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    z-index: 0;
-    animation: centerPulse 4s ease-in-out infinite;
-  }
-
-  .carousel-center::before {
-    content: "";
-    position: absolute;
-    inset: -20px;
-    border-radius: 50%;
-    border: 1px solid rgba(177, 75, 255, 0.2);
-    animation: centerRing 6s linear infinite;
-  }
-
-  .carousel-center::after {
-    content: "N";
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 56px;
-    font-weight: 700;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  @keyframes centerPulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-    50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
-  }
-
-  @keyframes centerRing {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  /* Carousel controls */
-  .carousel-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    margin-top: 40px;
-  }
-
-  .carousel-btn {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 20px;
-    display: grid;
-    place-items: center;
-    transition: all 0.3s ease;
-    cursor: none;
-  }
-
-  @media (max-width: 960px) {
-    .carousel-btn { cursor: pointer; }
-  }
-
-  .carousel-btn:hover {
-    background: var(--gradient);
-    border-color: transparent;
-    transform: scale(1.08);
-    box-shadow: 0 10px 30px rgba(177, 75, 255, 0.4);
-  }
-
-  .carousel-indicators {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .carousel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    transition: all 0.4s ease;
-    cursor: none;
-    border: none;
-    padding: 0;
-  }
-
-  @media (max-width: 960px) {
-    .carousel-dot { cursor: pointer; }
-  }
-
-  .carousel-dot.active {
-    width: 32px;
-    border-radius: 4px;
-    background: var(--gradient);
-    box-shadow: 0 0 16px rgba(177, 75, 255, 0.6);
-  }
-
-  .carousel-status {
-    text-align: center;
-    margin-top: 24px;
-    font-size: 13px;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .carousel-status strong {
-    color: var(--text);
-    font-weight: 500;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* Responsive carousel */
   @media (max-width: 960px) {
     .carousel-stage { height: 480px; perspective: 1200px; }
     .carousel { width: 260px; height: 360px; }
@@ -558,18 +501,9 @@
     .orbit-particle.p1 { animation-name: orbitMove1m; }
     .orbit-particle.p2 { animation-name: orbitMove2m; }
     .orbit-particle.p3 { animation-name: orbitMove3m; }
-    @keyframes orbitMove1m {
-      from { transform: translate(-50%, -50%) rotate(0deg) translateX(300px) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg) translateX(300px) rotate(-360deg); }
-    }
-    @keyframes orbitMove2m {
-      from { transform: translate(-50%, -50%) rotate(0deg) translateX(375px) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(-360deg) translateX(375px) rotate(360deg); }
-    }
-    @keyframes orbitMove3m {
-      from { transform: translate(-50%, -50%) rotate(0deg) translateX(240px) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg) translateX(240px) rotate(-360deg); }
-    }
+    @keyframes orbitMove1m { from { transform: translate(-50%, -50%) rotate(0deg) translateX(300px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(300px) rotate(-360deg); } }
+    @keyframes orbitMove2m { from { transform: translate(-50%, -50%) rotate(0deg) translateX(375px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg) translateX(375px) rotate(360deg); } }
+    @keyframes orbitMove3m { from { transform: translate(-50%, -50%) rotate(0deg) translateX(240px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(240px) rotate(-360deg); } }
   }
 
   @media (max-width: 600px) {
@@ -741,6 +675,30 @@
 
 <body>
 
+  <!-- ============================================
+       LOADING SCREEN - 3D SPINNING "N"
+       ============================================ -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="n-loader">
+      <div class="n-wrapper">
+        <span class="n-face face1">N</span>
+        <span class="n-face face2">N</span>
+        <span class="n-face face3">N</span>
+        <span class="n-face face4">N</span>
+        <span class="n-face face-top">✦</span>
+        <span class="n-face face-bottom">✦</span>
+        <span class="n-shadow"></span>
+      </div>
+    </div>
+    <div class="loader-text">
+      <div class="brand">NOVA Studio</div>
+      <div class="tagline">Crafting digital magic</div>
+    </div>
+    <div class="loader-progress">
+      <div class="loader-progress-bar"></div>
+    </div>
+  </div>
+
   <div class="mouse-light" id="mouseLight"></div>
   <div class="mouse-light-core" id="mouseLightCore"></div>
   <div class="cursor-dot" id="cursorDot"></div>
@@ -832,9 +790,7 @@
     </div>
   </header>
 
-  <!-- ============================================
-       ORBITAL 3D CAROUSEL - FEATURED PROJECTS
-       ============================================ -->
+  <!-- ORBITAL 3D CAROUSEL -->
   <section class="carousel-section" id="projects">
     <div class="container">
       <div class="section-head reveal" style="text-align: center; margin-left: auto; margin-right: auto;">
@@ -844,26 +800,16 @@
       </div>
 
       <div class="carousel-stage reveal" id="carouselStage">
-        <!-- Decorative orbit rings -->
         <div class="orbit-ring r1"></div>
         <div class="orbit-ring r2"></div>
         <div class="orbit-ring r3"></div>
-
-        <!-- Orbiting particles -->
         <div class="orbit-particle p1"></div>
         <div class="orbit-particle p2"></div>
         <div class="orbit-particle p3"></div>
-
-        <!-- Center pillar -->
         <div class="carousel-center"></div>
-
-        <!-- 3D Carousel -->
-        <div class="carousel" id="carousel">
-          <!-- Cards injected by JS -->
-        </div>
+        <div class="carousel" id="carousel"></div>
       </div>
 
-      <!-- Controls -->
       <div class="carousel-controls reveal">
         <button class="carousel-btn" id="prevBtn" aria-label="Previous project">←</button>
         <div class="carousel-indicators" id="carouselIndicators"></div>
@@ -1034,6 +980,47 @@
   </footer>
 
 <script>
+/* ============================================
+   LOADING SCREEN - Hide after page load
+   ============================================ */
+(() => {
+  const loader = document.getElementById('loaderOverlay');
+  if (!loader) return;
+
+  // Hide loader after animation completes (progress bar is 2.2s)
+  // Give a slight buffer for fonts/assets to load
+  const minDisplayTime = 2400;
+  const startTime = Date.now();
+
+  function hideLoader() {
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, minDisplayTime - elapsed);
+
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      // Remove from DOM after fade-out transition
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 1000);
+    }, remaining);
+  }
+
+  // Wait for window load event (all resources loaded)
+  if (document.readyState === 'complete') {
+    hideLoader();
+  } else {
+    window.addEventListener('load', hideLoader);
+  }
+
+  // Fallback: hide after 5 seconds no matter what
+  setTimeout(() => {
+    if (!loader.classList.contains('hidden')) {
+      loader.classList.add('hidden');
+      setTimeout(() => { loader.style.display = 'none'; }, 1000);
+    }
+  }, 5000);
+})();
+
 /* ============================================
    MOUSE LIGHT
    ============================================ */
@@ -1258,7 +1245,6 @@
   const totalCards = projects.length;
   const angleStep = 360 / totalCards;
 
-  // Responsive radius
   function getRadius() {
     const w = window.innerWidth;
     if (w <= 600) return 220;
@@ -1266,7 +1252,6 @@
     return 460;
   }
 
-  // Build cards
   projects.forEach((project, i) => {
     const card = document.createElement('div');
     card.className = 'carousel-card';
@@ -1282,17 +1267,11 @@
       </div>
     `;
     carousel.appendChild(card);
-
-    // Click to open modal
     card.addEventListener('click', () => {
-      // Only open if not currently dragging
-      if (Math.abs(dragDelta) < 5) {
-        openProject(i);
-      }
+      if (Math.abs(dragDelta) < 5) openProject(i);
     });
   });
 
-  // Build indicators
   projects.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
@@ -1320,84 +1299,51 @@
     cards.forEach((card, i) => {
       const angle = currentAngle + i * angleStep;
       card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
-
-      // Calculate visibility (0 = front, 180 = back)
       const normalizedAngle = ((angle % 360) + 360) % 360;
       const distanceFromFront = Math.abs(normalizedAngle > 180 ? 360 - normalizedAngle : normalizedAngle);
       const opacity = Math.max(0.25, 1 - distanceFromFront / 200);
-      const scale = Math.max(0.75, 1 - distanceFromFront / 500);
       const brightness = Math.max(0.4, 1 - distanceFromFront / 250);
-
       card.style.opacity = opacity;
       card.style.filter = `brightness(${brightness})`;
-
-      // Determine which card is active (closest to front)
-      if (distanceFromFront < angleStep / 2) {
-        activeIndex = i;
-      }
+      if (distanceFromFront < angleStep / 2) activeIndex = i;
     });
-
-    // Update indicators
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === activeIndex);
-    });
-
-    // Update status
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
     if (statusTitle) statusTitle.textContent = projects[activeIndex].title;
     if (statusNum) statusNum.textContent = String(activeIndex + 1).padStart(2, '0');
   }
 
   function goTo(index) {
-    // Find the shortest rotation to bring this card to front
     const currentCardAngle = activeIndex * angleStep;
     const targetCardAngle = index * angleStep;
     const diff = currentCardAngle - targetCardAngle;
-    // Normalize to shortest path
     let normalizedDiff = ((diff + 180) % 360) - 180;
     if (normalizedDiff < -180) normalizedDiff += 360;
     targetAngle = currentAngle + normalizedDiff;
     resetAutoRotate();
   }
 
-  function next() {
-    targetAngle -= angleStep;
-    resetAutoRotate();
-  }
+  function next() { targetAngle -= angleStep; resetAutoRotate(); }
+  function prev() { targetAngle += angleStep; resetAutoRotate(); }
 
-  function prev() {
-    targetAngle += angleStep;
-    resetAutoRotate();
-  }
-
-  // Smooth animation loop
   function animate() {
-    // Smooth easing toward target
     const diff = targetAngle - currentAngle;
-    if (Math.abs(diff) > 0.01) {
-      currentAngle += diff * 0.1;
-    } else {
-      currentAngle = targetAngle;
-    }
+    if (Math.abs(diff) > 0.01) currentAngle += diff * 0.1;
+    else currentAngle = targetAngle;
     updateCarousel();
     requestAnimationFrame(animate);
   }
   animate();
 
-  // Controls
   nextBtn.addEventListener('click', next);
   prevBtn.addEventListener('click', prev);
 
-  // Keyboard
   document.addEventListener('keydown', (e) => {
     if (document.getElementById('projectModal').classList.contains('active')) return;
     if (e.key === 'ArrowRight') next();
     if (e.key === 'ArrowLeft') prev();
   });
 
-  // Drag / touch to rotate
-  function getX(e) {
-    return e.touches ? e.touches[0].clientX : e.clientX;
-  }
+  function getX(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
 
   function onDragStart(e) {
     isDragging = true;
@@ -1412,7 +1358,6 @@
     if (!isDragging) return;
     const currentX = getX(e);
     dragDelta = currentX - dragStartX;
-    // Map horizontal movement to rotation (sensitivity)
     targetAngle = dragStartAngle + dragDelta * 0.4;
   }
 
@@ -1420,7 +1365,6 @@
     if (!isDragging) return;
     isDragging = false;
     carousel.style.transition = '';
-    // Snap to nearest card
     const snapAngle = Math.round(targetAngle / angleStep) * angleStep;
     targetAngle = snapAngle;
     resetAutoRotate();
@@ -1429,53 +1373,37 @@
   stage.addEventListener('mousedown', onDragStart);
   window.addEventListener('mousemove', onDragMove);
   window.addEventListener('mouseup', onDragEnd);
-
   stage.addEventListener('touchstart', onDragStart, { passive: true });
   window.addEventListener('touchmove', onDragMove, { passive: true });
   window.addEventListener('touchend', onDragEnd);
 
-  // Auto-rotate
   function startAutoRotate() {
     stopAutoRotate();
     autoRotateTimer = setInterval(() => {
-      if (!isHovering && !isDragging) {
-        targetAngle -= angleStep;
-      }
+      if (!isHovering && !isDragging) targetAngle -= angleStep;
     }, 4000);
   }
 
   function stopAutoRotate() {
-    if (autoRotateTimer) {
-      clearInterval(autoRotateTimer);
-      autoRotateTimer = null;
-    }
+    if (autoRotateTimer) { clearInterval(autoRotateTimer); autoRotateTimer = null; }
   }
 
   function pauseAutoRotate() {
     stopAutoRotate();
-    // Restart after delay
-    setTimeout(() => {
-      if (!isHovering) startAutoRotate();
-    }, 6000);
+    setTimeout(() => { if (!isHovering) startAutoRotate(); }, 6000);
   }
 
   function resetAutoRotate() {
     stopAutoRotate();
-    setTimeout(() => {
-      if (!isHovering) startAutoRotate();
-    }, 5000);
+    setTimeout(() => { if (!isHovering) startAutoRotate(); }, 5000);
   }
 
   stage.addEventListener('mouseenter', () => { isHovering = true; stopAutoRotate(); });
   stage.addEventListener('mouseleave', () => { isHovering = false; if (!isDragging) startAutoRotate(); });
 
-  // Start auto-rotation
   startAutoRotate();
-
-  // Handle resize
   window.addEventListener('resize', () => updateCarousel());
 
-  // Modal
   const modal = document.getElementById('projectModal');
   const modalContent = document.getElementById('modalContent');
   const modalBackdrop = document.getElementById('modalBackdrop');
