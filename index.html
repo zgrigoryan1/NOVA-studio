@@ -455,43 +455,58 @@
   .carousel-card:hover .carousel-card-inner { transform: scale(1.03); }
   .carousel-card-thumb { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); background-size: cover; background-position: center; background-repeat: no-repeat; }
   .carousel-card:hover .carousel-card-thumb { transform: scale(1.08); }
-  .carousel-card-thumb::before, .carousel-card-thumb::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.18); filter: blur(40px); }
-  .carousel-card-thumb::before { width: 240px; height: 240px; top: -60px; right: -60px; }
-  .carousel-card-thumb::after { width: 180px; height: 180px; bottom: -40px; left: -40px; }
 
-  /* Thumb 1 - Lumen (gradient) */
-  .thumb-1 { background: linear-gradient(135deg, #b14bff 0%, #5b8cff 100%); }
+  /* ============================================
+     PROJECT THUMBNAILS - REAL IMAGES
+     ============================================ */
 
-  /* Thumb 2 - Orbit (real image) */
+  /* Lumen - Fintech Rebrand */
+  .thumb-1 {
+    background-image: url('https://cdn.shopify.com/s/files/1/1028/9014/4058/files/f621512a75596c04b8b697d1ff9c5d11.png?v=1796556565');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #1a1025;
+  }
+  .thumb-1::before,
+  .thumb-1::after { display: none; }
+
+  /* Orbit - SaaS Platform */
   .thumb-2 {
     background-image: url('https://cdn.shopify.com/s/files/1/1028/9014/4058/files/nova_orbit_project.png?v=1796555340');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-color: #1a1025;
   }
-  .thumb-2::before, .thumb-2::after { display: none; }
+  .thumb-2::before,
+  .thumb-2::after { display: none; }
 
-  /* Thumb 3 - Fern (real image) */
+  /* Fern - Wellness App */
   .thumb-3 {
-    background-image: url('https://cdn.shopify.com/s/files/1/1028/9014/4058/files/e271318fdf791cbe7fd9a3016e6ccee6-visible-fallback.png?v=1796555491');
+    background-image: url('https://cdn.shopify.com/s/files/1/1028/9014/4058/files/e271318fdf791cbe7fd9a3016e6ccee6-visible-fallback.png?v=1796556882');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-color: #0f1f15;
   }
-  .thumb-3::before, .thumb-3::after { display: none; }
+  .thumb-3::before,
+  .thumb-3::after { display: none; }
 
-  /* Thumb 4 - Atlas (real image) */
+  /* Atlas - Interactive Site (UPDATED IMAGE) */
   .thumb-4 {
-    background-image: url('https://cdn.shopify.com/s/files/1/1028/9014/4058/files/12b6bd05d08f7c0b9d4dd7fb315d8612-visible-fallback_1.png?v=1796555572');
+    background-image: url('https://cdn.shopify.com/s/files/1/1028/9014/4058/files/12b6bd05d08f7c0b9d4dd7fb315d8612-visible-fallback_1.png?v=1796556819');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-color: #10182a;
   }
-  .thumb-4::before, .thumb-4::after { display: none; }
+  .thumb-4::before,
+  .thumb-4::after { display: none; }
 
-  .carousel-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.3) 50%, transparent 100%); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .carousel-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 15, 0.92) 0%, rgba(10, 10, 15, 0.2) 45%, transparent 100%); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
   .carousel-card-category { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .carousel-card-title { font-size: 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: white; }
+  .carousel-card-title { font-size: 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: white; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
   .carousel-card-arrow { position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); display: grid; place-items: center; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); border: 1px solid rgba(255, 255, 255, 0.15); color: white; }
   .carousel-card:hover .carousel-card-arrow { background: var(--text); color: var(--bg); transform: rotate(-45deg) scale(1.1); }
   .carousel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(177, 75, 255, 0.4), rgba(91, 140, 255, 0.2) 50%, transparent 80%); display: grid; place-items: center; pointer-events: none; z-index: 0; animation: centerPulse 4s ease-in-out infinite; }
@@ -554,10 +569,10 @@
   @keyframes modalRotate { from { opacity: 0; transform: rotate(-8deg) scale(0.9); } to { opacity: 1; transform: rotate(0) scale(1); } }
   .modal-content.anim-split { animation: modalSplit 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes modalSplit { 0% { opacity: 0; clip-path: inset(50% 0 50% 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
-  .modal-hero { height: 320px; position: relative; display: grid; place-items: center; overflow: hidden; background-size: cover; background-position: center; }
-  .modal-hero::before { content: ""; position: absolute; inset: 0; background: rgba(8, 8, 12, 0.4); z-index: 0; }
+  .modal-hero { height: 320px; position: relative; display: grid; place-items: center; overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .modal-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 8, 12, 0.7) 0%, rgba(8, 8, 12, 0.2) 100%); z-index: 0; }
   .modal-hero::after { content: ""; position: absolute; width: 400px; height: 400px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); filter: blur(60px); z-index: 0; }
-  .modal-hero-text { position: relative; z-index: 1; font-family: 'Space Grotesk', sans-serif; font-size: 80px; font-weight: 700; color: white; letter-spacing: -0.05em; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
+  .modal-hero-text { position: relative; z-index: 1; font-family: 'Space Grotesk', sans-serif; font-size: 80px; font-weight: 700; color: white; letter-spacing: -0.05em; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
   .modal-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); color: white; font-size: 20px; display: grid; place-items: center; transition: all 0.3s ease; z-index: 10; cursor: none; }
   @media (max-width: 960px) { .modal-close { cursor: pointer; } }
   .modal-close:hover { background: white; color: var(--bg); transform: rotate(90deg); }
@@ -1202,6 +1217,7 @@
       client: 'Lumen Finance', year: '2025', role: 'Brand Identity',
       gradient: 'linear-gradient(135deg, #b14bff 0%, #5b8cff 100%)',
       thumbClass: 'thumb-1', letter: 'L',
+      imageUrl: 'https://cdn.shopify.com/s/files/1/1028/9014/4058/files/f621512a75596c04b8b697d1ff9c5d11.png?v=1796556565',
       desc: 'Lumen is a next-generation fintech platform helping independent investors build smarter portfolios. We reimagined their entire visual identity from the ground up — creating a system that feels trustworthy, modern, and unmistakably premium.',
       desc2: 'The new brand spans web, mobile, marketing, and investor materials. A custom wordmark, a dynamic color system, and a suite of data visualizations give Lumen a cohesive voice across every touchpoint.',
       tags: ['Brand Strategy', 'Visual Identity', 'Typography', 'Motion'],
@@ -1223,7 +1239,7 @@
       client: 'Fern Health', year: '2026', role: 'Product Design',
       gradient: 'linear-gradient(135deg, #4ade80 0%, #5b8cff 100%)',
       thumbClass: 'thumb-3', letter: 'F',
-      imageUrl: 'https://cdn.shopify.com/s/files/1/1028/9014/4058/files/e271318fdf791cbe7fd9a3016e6ccee6-visible-fallback.png?v=1796555491',
+      imageUrl: 'https://cdn.shopify.com/s/files/1/1028/9014/4058/files/e271318fdf791cbe7fd9a3016e6ccee6-visible-fallback.png?v=1796556882',
       desc: 'Fern is a holistic wellness app that combines meditation, movement, and nutrition tracking in one calm, considered interface. We designed the product experience from first principles — focusing on reducing cognitive load and encouraging daily habit formation.',
       desc2: 'The result is an app that feels like a deep breath. Soft gradients, generous whitespace, and thoughtful micro-interactions make every session feel intentional.',
       tags: ['Product Design', 'UX Research', 'Mobile', 'Prototyping'],
@@ -1234,7 +1250,7 @@
       client: 'Atlas Studios', year: '2026', role: 'Motion & 3D',
       gradient: 'linear-gradient(135deg, #5b8cff 0%, #b14bff 100%)',
       thumbClass: 'thumb-4', letter: 'A',
-      imageUrl: 'https://cdn.shopify.com/s/files/1/1028/9014/4058/files/12b6bd05d08f7c0b9d4dd7fb315d8612-visible-fallback_1.png?v=1796555572',
+      imageUrl: 'https://cdn.shopify.com/s/files/1/1028/9014/4058/files/12b6bd05d08f7c0b9d4dd7fb315d8612-visible-fallback_1.png?v=1796556819',
       desc: 'Atlas is an immersive portfolio site for a creative production studio. Built with WebGL and custom shaders, the experience responds to every scroll, click, and cursor movement — turning browsing into exploration.',
       desc2: 'We crafted custom 3D scenes, procedural animations, and a bespoke navigation system that rewards curiosity. Every project reveals itself differently, keeping visitors engaged from first click to final frame.',
       tags: ['WebGL', 'Three.js', 'Motion Design', 'Creative Dev'],
@@ -1421,12 +1437,8 @@
   function openProject(index) {
     const project = projects[index];
 
-    // Use real image for projects with imageUrl
     if (project.imageUrl) {
       modalHero.style.backgroundImage = `url('${project.imageUrl}')`;
-      modalHero.style.backgroundSize = 'cover';
-      modalHero.style.backgroundPosition = 'center';
-      modalHero.style.backgroundRepeat = 'no-repeat';
     } else {
       modalHero.style.backgroundImage = '';
       modalHero.style.background = project.gradient;
