@@ -1,798 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOVA Studio — Creative Digital Studio</title>
 
-import { useEffect, useState } from "react";
+<!-- Fontsource fonts (Google Fonts alternative per project rules) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
 
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Menu,
-  X,
-  Sparkles,
-  MoveUpRight,
-  Globe,
-  Layers3,
-  Box,
-  Instagram,
-  Linkedin,
-  Dribbble,
-} from "lucide-react";
+<style>
+  /* ============================================
+     RESET & BASE STYLES
+     ============================================ */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
+  :root {
+    --bg: #0a0a0f;
+    --bg-soft: #111118;
+    --surface: #16161f;
+    --border: #22222c;
+    --text: #f2f2f5;
+    --text-dim: #9a9aa8;
+    --accent: #b14bff;
+    --accent-2: #5b8cff;
+    --accent-3: #ff6b6b;
+    --gradient: linear-gradient(135deg, #b14bff 0%, #5b8cff 50%, #ff6b6b 100%);
+    --radius: 18px;
+    --max: 1240px;
+  }
 
-const projects = [
-  {
-    number: "01",
-    name: "AETHER",
-    type: "BRAND IDENTITY / DIGITAL",
-    image:
-      "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=85",
-    color: "from-purple-900/40",
-  },
-  {
-    number: "02",
-    name: "MONOCHROME",
-    type: "WEB DESIGN / DEVELOPMENT",
-    image:
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
-    color: "from-blue-900/40",
-  },
-  {
-    number: "03",
-    name: "ORBIT",
-    type: "CREATIVE DIRECTION / 3D",
-    image:
-      "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1200&q=85",
-    color: "from-violet-900/40",
-  },
-];
+  html {
+    scroll-behavior: smooth;
+  }
 
-const services = [
-  {
-    number: "01",
-    title: "Digital Experience",
-    description:
-      "We create intuitive digital experiences that connect brands with people.",
-    icon: Globe,
-  },
-  {
-    number: "02",
-    title: "Creative Direction",
-    description:
-      "From the first idea to the final visual, we create distinctive brand worlds.",
-    icon: Sparkles,
-  },
-  {
-    number: "03",
-    title: "Web Development",
-    description:
-      "Beautiful, fast and responsive websites built with modern technology.",
-    icon: Layers3,
-  },
-  {
-    number: "04",
-    title: "3D & Motion",
-    description:
-      "Immersive visuals and motion experiences that make brands unforgettable.",
-    icon: Box,
-  },
-];
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Subtle ambient light glow (static, since no JS allowed) */
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(177, 75, 255, 0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(91, 140, 255, 0.12), transparent 60%);
+  }
 
-const reveal = {
-  hidden: { opacity: 0, y: 35 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut" as const,
-    },
-  },
-};
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-  const mouseX = useMotionValue(-200);
-  const mouseY = useMotionValue(-200);
+  img {
+    max-width: 100%;
+    display: block;
+  }
 
-  const smoothX = useSpring(mouseX, {
-    stiffness: 80,
-    damping: 25,
-  });
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
 
-  const smoothY = useSpring(mouseY, {
-    stiffness: 80,
-    damping: 25,
-  });
+  /* ============================================
+     NAVIGATION BAR
+     ============================================ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(10, 10, 15, 0.65);
+    border-bottom: 1px solid var(--border);
+  }
 
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      mouseX.set(event.clientX - 180);
-      mouseY.set(event.clientY - 180);
-    };
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
 
-    window.addEventListener("mousemove", handleMouseMove);
+  /* NOVA Studio Logo */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.03em;
+  }
 
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, [mouseX, mouseY]);
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--gradient);
+    position: relative;
+    box-shadow: 0 8px 24px rgba(177, 75, 255, 0.35);
+  }
 
-  const closeMenu = () => setMenuOpen(false);
+  .logo-mark::after {
+    content: "N";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+  }
 
-  return (
-    <div className="relative min-h-screen overflow-hidden bg-[#08080b] text-white">
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
 
-      {/* MOUSE LIGHT EFFECT */}
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-dim);
+    transition: color 0.25s ease;
+    position: relative;
+  }
 
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-0 hidden h-[360px] w-[360px] rounded-full nova-glow md:block"
-        style={{
-          x: smoothX,
-          y: smoothY,
-        }}
-      />
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--gradient);
+    transition: width 0.3s ease;
+  }
 
-      {/* NAVBAR */}
+  .nav-links a:hover {
+    color: var(--text);
+  }
 
-      <header className="fixed top-0 z-50 w-full border-b border-white/[0.07] bg-[#08080b]/75 backdrop-blur-2xl">
+  .nav-links a:hover::after {
+    width: 100%;
+  }
 
-        <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-6 md:px-12">
+  .nav-cta {
+    padding: 10px 20px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
 
-          <a href="#home" className="group flex items-center gap-3">
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(255, 255, 255, 0.15);
+  }
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-300/40 bg-violet-500/10">
-              <span className="font-bold text-violet-300">N</span>
-            </div>
+  /* ============================================
+     HERO SECTION
+     ============================================ */
+  .hero {
+    position: relative;
+    padding: 100px 0 140px;
+    overflow: hidden;
+  }
 
-            <span className="font-['Space_Grotesk'] text-xl font-bold tracking-[0.16em]">
-              NOVA<span className="text-violet-400">.</span>
-            </span>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
 
-          </a>
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 28px;
+  }
 
-          <nav className="hidden items-center gap-10 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:flex">
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+    animation: pulse 2s infinite;
+  }
 
-            <a className="nova-link hover:text-white" href="#home">Home</a>
-            <a className="nova-link hover:text-white" href="#about">About</a>
-            <a className="nova-link hover:text-white" href="#services">Services</a>
-            <a className="nova-link hover:text-white" href="#work">Projects</a>
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
 
-          </nav>
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 88px);
+    margin-bottom: 24px;
+  }
 
-          <a
-            href="#contact"
-            className="hidden items-center gap-3 rounded-full border border-white/20 px-6 py-3 text-[11px] uppercase tracking-widest transition-all hover:border-violet-400 hover:bg-violet-500/10 md:flex"
-          >
-            Let's Talk
-            <ArrowUpRight size={14} />
-          </a>
+  .hero h1 .gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
 
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 md:hidden"
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
 
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 10px 30px rgba(177, 75, 255, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(177, 75, 255, 0.5);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-dim);
+  }
+
+  /* ============================================
+     HERO VISUAL: 3D DECORATIVE OBJECT + ANIMATED CHARACTERS
+     ============================================ */
+  .hero-visual {
+    position: relative;
+    height: 520px;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 3D Rotating Cube */
+  .cube-scene {
+    width: 220px;
+    height: 220px;
+    perspective: 1000px;
+  }
+
+  .cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: rotateCube 18s linear infinite;
+  }
+
+  .cube-face {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, rgba(177, 75, 255, 0.25), rgba(91, 140, 255, 0.15));
+    backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+  }
+
+  .cube-face.front  { transform: translateZ(110px); }
+  .cube-face.back   { transform: rotateY(180deg) translateZ(110px); }
+  .cube-face.right  { transform: rotateY(90deg) translateZ(110px); }
+  .cube-face.left   { transform: rotateY(-90deg) translateZ(110px); }
+  .cube-face.top    { transform: rotateX(90deg) translateZ(110px); }
+  .cube-face.bottom { transform: rotateX(-90deg) translateZ(110px); }
+
+  @keyframes rotateCube {
+    0%   { transform: rotateX(-20deg) rotateY(0deg); }
+    100% { transform: rotateX(-20deg) rotateY(360deg); }
+  }
+
+  /* Animated Characters (floating SVG shapes) */
+  .character {
+    position: absolute;
+    filter: drop-shadow(0 10px 30px rgba(177, 75, 255, 0.4));
+  }
+
+  .char-1 {
+    top: 8%;
+    left: 10%;
+    width: 80px;
+    height: 80px;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .char-2 {
+    bottom: 12%;
+    right: 8%;
+    width: 90px;
+    height: 90px;
+    animation: float 7s ease-in-out infinite reverse;
+  }
+
+  .char-3 {
+    top: 50%;
+    left: -4%;
+    width: 60px;
+    height: 60px;
+    animation: float 5s ease-in-out infinite 1s;
+  }
+
+  .char-4 {
+    bottom: 30%;
+    right: -2%;
+    width: 70px;
+    height: 70px;
+    animation: float 8s ease-in-out infinite 0.5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(10deg); }
+  }
+
+  /* ============================================
+     SECTION HEADER (reusable)
+     ============================================ */
+  .section {
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .section-head {
+    max-width: 720px;
+    margin-bottom: 64px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section-head h2 {
+    font-size: clamp(32px, 4.5vw, 56px);
+    margin-bottom: 18px;
+  }
+
+  .section-head p {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 600px;
+  }
+
+  /* ============================================
+     FEATURED PROJECTS
+     ============================================ */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    aspect-ratio: 4 / 3;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(177, 75, 255, 0.4);
+  }
+
+  .project-thumb {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+  }
+
+  .project-card:hover .project-thumb {
+    transform: scale(1.05);
+  }
+
+  .project-thumb-1 {
+    background: linear-gradient(135deg, #b14bff 0%, #5b8cff 100%);
+  }
+  .project-thumb-2 {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa94d 100%);
+  }
+  .project-thumb-3 {
+    background: linear-gradient(135deg, #4ade80 0%, #5b8cff 100%);
+  }
+  .project-thumb-4 {
+    background: linear-gradient(135deg, #5b8cff 0%, #b14bff 100%);
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, transparent 60%);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .project-category {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-size: 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+  }
+
+  .project-arrow {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .project-card:hover .project-arrow {
+    background: var(--text);
+    color: var(--bg);
+    transform: rotate(-45deg);
+  }
+
+  /* ============================================
+     SERVICES SECTION
+     ============================================ */
+  .services {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    padding: 36px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(177, 75, 255, 0.3);
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(177, 75, 255, 0.2), rgba(91, 140, 255, 0.15));
+    border: 1px solid rgba(177, 75, 255, 0.3);
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    font-size: 24px;
+  }
+
+  .service-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  /* ============================================
+     ABOUT SECTION
+     ============================================ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(177, 75, 255, 0.15), rgba(91, 140, 255, 0.1));
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .about-visual::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--gradient);
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: drift 12s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(40px, -30px); }
+  }
+
+  .about-big-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 140px;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .stat {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: all 0.3s ease;
+  }
+
+  .stat:hover {
+    border-color: rgba(177, 75, 255, 0.3);
+    transform: translateY(-3px);
+  }
+
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* ============================================
+     FEATURES / BENEFITS
+     ============================================ */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    padding: 32px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(91, 140, 255, 0.4);
+    background: linear-gradient(135deg, rgba(177, 75, 255, 0.06), rgba(91, 140, 255, 0.04));
+  }
+
+  .feature-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gradient);
+    margin-bottom: 20px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    color: var(--text-dim);
+    font-size: 14.5px;
+  }
+
+  /* ============================================
+     CONTACT SECTION
+     ============================================ */
+  .contact {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 20px;
+  }
+
+  .contact-info p {
+    color: var(--text-dim);
+    margin-bottom: 36px;
+    font-size: 16px;
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: all 0.3s ease;
+  }
+
+  .contact-list li:hover {
+    border-color: rgba(177, 75, 255, 0.4);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(177, 75, 255, 0.2), rgba(91, 140, 255, 0.15));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .contact-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .contact-value {
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  /* Contact "form" (visual only, no JS) */
+  .contact-form {
+    padding: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .contact-form h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .contact-form p {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .form-field {
+    margin-bottom: 16px;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.25s ease;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .form-field textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  .footer {
+    padding: 60px 0 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand p {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-top: 16px;
+    max-width: 300px;
+  }
+
+  .footer-col h4 {
+    font-size: 14px;
+    margin-bottom: 18px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col a {
+    color: var(--text-dim);
+    font-size: 14px;
+    transition: color 0.25s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+
+  .social-links a:hover {
+    background: var(--gradient);
+    border-color: transparent;
+    transform: translateY(-2px);
+  }
+
+  /* ============================================
+     RESPONSIVE DESIGN
+     ============================================ */
+  @media (max-width: 960px) {
+    .hero-grid,
+    .about-grid,
+    .contact-wrap {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .hero-visual {
+      height: 400px;
+    }
+
+    .services-grid,
+    .features-grid,
+    .projects-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .section {
+      padding: 80px 0;
+    }
+
+    .hero {
+      padding: 60px 0 80px;
+    }
+
+    .services-grid,
+    .features-grid,
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+
+    .about-big-text {
+      font-size: 90px;
+    }
+
+    .cube-scene {
+      width: 160px;
+      height: 160px;
+    }
+
+    .cube-face {
+      width: 160px;
+      height: 160px;
+      font-size: 48px;
+    }
+
+    .cube-face.front  { transform: translateZ(80px); }
+    .cube-face.back   { transform: rotateY(180deg) translateZ(80px); }
+    .cube-face.right  { transform: rotateY(90deg) translateZ(80px); }
+    .cube-face.left   { transform: rotateY(-90deg) translateZ(80px); }
+    .cube-face.top    { transform: rotateX(90deg) translateZ(80px); }
+    .cube-face.bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+    .about-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- ============================================
+       NAVIGATION BAR
+       ============================================ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        NOVA<span style="color: var(--text-dim); font-weight: 400;">studio</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Start a project →</a>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Hero text content -->
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Available for new projects · 2026
+          </div>
+          <h1>
+            We craft <span class="gradient-text">digital experiences</span> that move people.
+          </h1>
+          <p class="hero-sub">
+            NOVA is an independent design studio building bold brands, immersive websites, and products that feel alive — for teams who refuse to blend in.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              Start a project
+              <span>→</span>
+            </a>
+            <a href="#projects" class="btn btn-ghost">
+              View our work
+            </a>
+          </div>
         </div>
 
-        {/* MOBILE MENU */}
-
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="border-t border-white/10 bg-[#0c0b11] px-7 py-8 md:hidden"
-          >
-
-            <nav className="flex flex-col gap-7 text-sm uppercase tracking-widest">
-
-              {["Home", "About", "Services", "Projects", "Contact"].map(
-                (item) => (
-                  <a
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
-                    onClick={closeMenu}
-                    className="text-white/70 transition hover:text-violet-300"
-                  >
-                    {item}
-                  </a>
-                )
-              )}
-
-            </nav>
-
-          </motion.div>
-        )}
-
-      </header>
-
-      <main>
-
-        {/* HERO */}
-
-        <section
-          id="home"
-          className="nova-grid relative flex min-h-[850px] items-center overflow-hidden px-6 pt-28 md:min-h-screen md:px-12"
-        >
-
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#08080b]" />
-
-          <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-10 lg:grid-cols-[1.2fr_.8fr]">
-
-            <div className="relative z-10">
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="mb-10 flex items-center gap-3"
-              >
-
-                <span className="h-[1px] w-9 bg-violet-400" />
-
-                <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
-                  Independent Creative Studio
-                </span>
-
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 45 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.15 }}
-                className="font-['Space_Grotesk'] text-[clamp(4.3rem,10vw,9.8rem)] font-semibold leading-[0.83] tracking-[-0.085em]"
-              >
-
-                WE MAKE
-                <br />
-
-                <span className="bg-gradient-to-r from-white via-violet-200 to-violet-500 bg-clip-text text-transparent">
-                  DIGITAL
-                </span>
-
-                <br />
-
-                <span className="flex items-center gap-4">
-                  MAGIC
-
-                  <span className="mb-2 inline-flex h-[clamp(40px,7vw,85px)] w-[clamp(40px,7vw,85px)] rotate-[-12deg] items-center justify-center rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-300">
-                    <Sparkles className="h-1/2 w-1/2" />
-                  </span>
-
-                </span>
-
-              </motion.h1>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8, duration: 1 }}
-                className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"
-              >
-
-                <p className="max-w-[360px] text-sm leading-7 text-white/45">
-                  We transform bold ideas into extraordinary digital
-                  experiences, meaningful identities and unforgettable
-                  visual stories.
-                </p>
-
-                <a
-                  href="#work"
-                  className="group flex w-fit items-center gap-4 rounded-full bg-white px-7 py-4 text-xs font-semibold uppercase tracking-wider text-black transition-all hover:bg-violet-300"
-                >
-                  Explore Our Work
-
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-
-                </a>
-
-              </motion.div>
-
+        <!-- Hero visual: 3D cube + animated characters -->
+        <div class="hero-visual">
+          <!-- 3D Rotating Cube -->
+          <div class="cube-scene">
+            <div class="cube">
+              <div class="cube-face front">N</div>
+              <div class="cube-face back">O</div>
+              <div class="cube-face right">V</div>
+              <div class="cube-face left">A</div>
+              <div class="cube-face top">★</div>
+              <div class="cube-face bottom">◆</div>
             </div>
-
-            {/* 3D ORB */}
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-              className="relative mx-auto flex h-[350px] w-full max-w-[480px] items-center justify-center md:h-[550px]"
-            >
-
-              <div className="absolute h-[370px] w-[370px] rounded-full bg-violet-600/10 blur-[90px]" />
-
-              <div className="absolute h-[340px] w-[340px] rounded-full border border-violet-400/10 md:h-[470px] md:w-[470px]" />
-
-              <div className="absolute h-[280px] w-[280px] rounded-full border border-white/[0.07] md:h-[390px] md:w-[390px]" />
-
-              <div className="nova-orb relative h-[210px] w-[210px] rounded-full md:h-[300px] md:w-[300px]">
-                <div className="absolute left-[16%] top-[13%] h-[25%] w-[25%] rounded-full bg-white/40 blur-2xl" />
-              </div>
-
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  duration: 30,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute h-[320px] w-[320px] rounded-full border border-dashed border-violet-300/25 md:h-[440px] md:w-[440px]"
-              >
-                <div className="absolute -top-2 left-1/2 h-4 w-4 rounded-full bg-violet-300 shadow-[0_0_25px_#a78bfa]" />
-              </motion.div>
-
-              <div className="absolute bottom-6 right-2 rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl md:bottom-14">
-
-                <span className="text-[9px] uppercase tracking-[0.2em] text-white/40">
-                  Creative energy
-                </span>
-
-                <div className="mt-2 flex items-center gap-2">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-violet-400" />
-                  <span className="text-xs">Always evolving</span>
-                </div>
-
-              </div>
-
-            </motion.div>
-
           </div>
 
-          <div className="absolute bottom-9 left-6 z-10 hidden items-center gap-3 text-[9px] uppercase tracking-[0.2em] text-white/30 md:flex md:left-12">
-            <ArrowDown size={13} />
-            Scroll to explore
+          <!-- Animated Characters (floating SVG shapes) -->
+          <svg class="character char-1" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="32" fill="url(#g1)" stroke="white" stroke-opacity="0.3"/>
+            <circle cx="32" cy="34" r="4" fill="white"/>
+            <circle cx="48" cy="34" r="4" fill="white"/>
+            <path d="M28 48 Q40 58 52 48" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="80" y2="80">
+                <stop offset="0" stop-color="#b14bff"/>
+                <stop offset="1" stop-color="#5b8cff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <svg class="character char-2" viewBox="0 0 90 90" fill="none">
+            <rect x="10" y="10" width="70" height="70" rx="18" fill="url(#g2)" stroke="white" stroke-opacity="0.3"/>
+            <circle cx="35" cy="40" r="4" fill="white"/>
+            <circle cx="55" cy="40" r="4" fill="white"/>
+            <path d="M32 58 Q45 68 58 58" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="90" y2="90">
+                <stop offset="0" stop-color="#ff6b6b"/>
+                <stop offset="1" stop-color="#ffa94d"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <svg class="character char-3" viewBox="0 0 60 60" fill="none">
+            <polygon points="30,5 55,50 5,50" fill="url(#g3)" stroke="white" stroke-opacity="0.3"/>
+            <circle cx="24" cy="38" r="3" fill="white"/>
+            <circle cx="36" cy="38" r="3" fill="white"/>
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="60" y2="60">
+                <stop offset="0" stop-color="#4ade80"/>
+                <stop offset="1" stop-color="#5b8cff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <svg class="character char-4" viewBox="0 0 70 70" fill="none">
+            <ellipse cx="35" cy="35" rx="28" ry="22" fill="url(#g4)" stroke="white" stroke-opacity="0.3"/>
+            <circle cx="28" cy="32" r="3" fill="white"/>
+            <circle cx="42" cy="32" r="3" fill="white"/>
+            <defs>
+              <linearGradient id="g4" x1="0" y1="0" x2="70" y2="70">
+                <stop offset="0" stop-color="#b14bff"/>
+                <stop offset="1" stop-color="#ff6b6b"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       FEATURED PROJECTS SECTION
+       ============================================ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Featured Work</span>
+        <h2>Selected projects we're proud of.</h2>
+        <p>A glimpse into the brands, products and experiences we've shaped alongside ambitious founders and teams.</p>
+      </div>
+
+      <div class="projects-grid">
+        <a href="#" class="project-card">
+          <div class="project-thumb project-thumb-1"></div>
+          <div class="project-overlay">
+            <span class="project-category">Brand Identity</span>
+            <h3 class="project-title">Lumen — Fintech Rebrand</h3>
           </div>
+          <div class="project-arrow">→</div>
+        </a>
 
-          <div className="absolute bottom-9 right-12 z-10 hidden text-[9px] uppercase tracking-[0.2em] text-white/30 md:block">
-            Yerevan · Available Worldwide
+        <a href="#" class="project-card">
+          <div class="project-thumb project-thumb-2"></div>
+          <div class="project-overlay">
+            <span class="project-category">Web Design</span>
+            <h3 class="project-title">Orbit — SaaS Platform</h3>
           </div>
+          <div class="project-arrow">→</div>
+        </a>
 
-        </section>
-
-        {/* MARQUEE */}
-
-        <div className="overflow-hidden border-y border-white/[0.07] py-7">
-
-          <div className="nova-marquee flex w-max items-center gap-12 whitespace-nowrap">
-
-            {[0, 1, 2, 3].map((item) => (
-              <div key={item} className="flex items-center gap-12">
-
-                {[
-                  "CREATIVE THINKING",
-                  "DIGITAL EXPERIENCES",
-                  "BOLD IDENTITIES",
-                  "FUTURE MINDED",
-                ].map((word) => (
-                  <span
-                    key={word}
-                    className="font-['Space_Grotesk'] text-2xl font-medium tracking-tight text-white/20 md:text-4xl"
-                  >
-                    {word}
-                    <span className="ml-12 text-violet-400">✳</span>
-                  </span>
-                ))}
-
-              </div>
-            ))}
-
+        <a href="#" class="project-card">
+          <div class="project-thumb project-thumb-3"></div>
+          <div class="project-overlay">
+            <span class="project-category">Product Design</span>
+            <h3 class="project-title">Fern — Wellness App</h3>
           </div>
+          <div class="project-arrow">→</div>
+        </a>
 
+        <a href="#" class="project-card">
+          <div class="project-thumb project-thumb-4"></div>
+          <div class="project-overlay">
+            <span class="project-category">Motion & 3D</span>
+            <h3 class="project-title">Atlas — Interactive Site</h3>
+          </div>
+          <div class="project-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICES SECTION
+       ============================================ -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">What We Do</span>
+        <h2>Services built for ambitious brands.</h2>
+        <p>From strategy to launch, we handle every layer of the creative process with craft and care.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">✦</div>
+          <h3>Brand Identity</h3>
+          <p>Logos, visual systems, and brand guidelines that give your company a distinct, memorable voice.</p>
         </div>
 
-        {/* ABOUT */}
-
-        <section id="about" className="relative px-6 py-32 md:px-12 md:py-40">
-
-          <div className="mx-auto grid max-w-[1440px] gap-16 lg:grid-cols-[.7fr_1.3fr]">
-
-            <motion.div
-              variants={reveal}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-
-              <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
-                01 / Who We Are
-              </span>
-
-              <p className="mt-5 text-sm leading-7 text-white/40">
-                A new perspective on digital creativity.
-              </p>
-
-            </motion.div>
-
-            <motion.div
-              variants={reveal}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-
-              <h2 className="font-['Space_Grotesk'] text-3xl font-medium leading-[1.2] tracking-tight md:text-6xl">
-                We believe great design is not just about how things
-                <span className="text-violet-400"> look.</span>
-                <br />
-                It's about how they
-                <span className="text-white/35"> make you feel.</span>
-              </h2>
-
-              <p className="mt-9 max-w-xl text-sm leading-8 text-white/45">
-                NOVA is an independent creative studio focused on building
-                meaningful digital experiences. We combine strategy,
-                technology and imagination to help ambitious brands stand
-                out in an ever-changing digital world.
-              </p>
-
-              <a
-                href="#services"
-                className="mt-9 inline-flex items-center gap-3 border-b border-violet-400/40 pb-2 text-xs uppercase tracking-widest text-violet-300 transition hover:border-violet-300"
-              >
-                Discover our approach
-                <ArrowUpRight size={15} />
-              </a>
-
-            </motion.div>
-
-          </div>
-
-        </section>
-
-        {/* SERVICES */}
-
-        <section
-          id="services"
-          className="border-y border-white/[0.07] bg-[#0c0b11] px-6 py-28 md:px-12 md:py-36"
-        >
-
-          <div className="mx-auto max-w-[1440px]">
-
-            <div className="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-
-              <div>
-
-                <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
-                  02 / What We Do
-                </span>
-
-                <h2 className="mt-6 font-['Space_Grotesk'] text-5xl font-semibold tracking-tight md:text-7xl">
-                  Our <span className="text-white/30">Expertise.</span>
-                </h2>
-
-              </div>
-
-              <p className="max-w-[310px] text-sm leading-7 text-white/40">
-                We bring ideas to life through strategy, design,
-                development and technology.
-              </p>
-
-            </div>
-
-            <div className="border-t border-white/10">
-
-              {services.map((service) => {
-                const Icon = service.icon;
-
-                return (
-                  <motion.div
-                    key={service.number}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="group grid items-center gap-5 border-b border-white/10 py-9 transition-all hover:px-4 md:grid-cols-[70px_1fr_1fr_60px]"
-                  >
-
-                    <span className="text-xs text-white/30">
-                      {service.number}
-                    </span>
-
-                    <h3 className="font-['Space_Grotesk'] text-2xl font-medium tracking-tight transition-colors group-hover:text-violet-300 md:text-3xl">
-                      {service.title}
-                    </h3>
-
-                    <p className="max-w-sm text-sm leading-7 text-white/40">
-                      {service.description}
-                    </p>
-
-                    <div className="hidden h-12 w-12 items-center justify-center rounded-full border border-white/10 transition-all group-hover:border-violet-400 group-hover:bg-violet-500/10 md:flex">
-                      <Icon size={20} className="text-white/60 group-hover:text-violet-300" />
-                    </div>
-
-                  </motion.div>
-                );
-              })}
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* PROJECTS */}
-
-        <section id="work" className="px-6 py-32 md:px-12 md:py-40">
-
-          <div className="mx-auto max-w-[1440px]">
-
-            <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-
-              <div>
-
-                <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
-                  03 / Selected Work
-                </span>
-
-                <h2 className="mt-6 font-['Space_Grotesk'] text-5xl font-semibold tracking-tight md:text-7xl">
-                  Selected <span className="text-white/30">Projects.</span>
-                </h2>
-
-              </div>
-
-              <span className="text-xs text-white/40">
-                A selection of ideas brought to life.
-              </span>
-
-            </div>
-
-            <div className="grid gap-7 md:grid-cols-2">
-
-              {projects.map((project, index) => (
-                <motion.article
-                  key={project.number}
-                  initial={{ opacity: 0, y: 35 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: index * 0.1 }}
-                  className={`nova-card group overflow-hidden rounded-2xl border border-white/10 bg-[#101016] ${
-                    index === 0 ? "md:col-span-2" : ""
-                  }`}
-                >
-
-                  <div
-                    className={`relative overflow-hidden ${
-                      index === 0 ? "h-[400px] md:h-[550px]" : "h-[320px]"
-                    }`}
-                  >
-
-                    <img
-                      src={project.image}
-                      alt={`${project.name} creative project`}
-                      loading="lazy"
-                      className="h-full w-full object-cover opacity-70"
-                    />
-
-                    <div className={`absolute inset-0 bg-gradient-to-t ${project.color} via-transparent to-black/20`} />
-
-                    <div className="absolute left-7 top-7 rounded-full border border-white/20 bg-black/20 px-4 py-2 text-[10px] tracking-widest backdrop-blur-xl">
-                      PROJECT {project.number}
-                    </div>
-
-                    <a
-                      href="#contact"
-                      aria-label={`Discuss a project like ${project.name}`}
-                      className="absolute right-7 top-7 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/20 backdrop-blur-xl transition hover:bg-violet-500"
-                    >
-                      <ArrowUpRight size={20} />
-                    </a>
-
-                    <div className="absolute bottom-8 left-8">
-
-                      <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-white/60">
-                        {project.type}
-                      </p>
-
-                      <h3 className="font-['Space_Grotesk'] text-4xl font-semibold tracking-tight md:text-6xl">
-                        {project.name}
-                      </h3>
-
-                    </div>
-
-                  </div>
-
-                </motion.article>
-              ))}
-
-            </div>
-
-            <div className="mt-12 flex justify-center">
-
-              <a
-                href="#contact"
-                className="group flex items-center gap-5 rounded-full border border-white/20 px-8 py-5 text-xs uppercase tracking-widest transition hover:border-violet-400 hover:bg-violet-500/10"
-              >
-                Have a project in mind?
-
-                <MoveUpRight
-                  size={16}
-                  className="text-violet-300 transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-
-              </a>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* BIG STATEMENT */}
-
-        <section className="relative overflow-hidden border-y border-white/10 bg-[#0d0b13] px-6 py-32 text-center md:py-44">
-
-          <div className="absolute inset-0 nova-glow opacity-60" />
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative mx-auto max-w-5xl"
-          >
-
-            <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
-              Think beyond ordinary
-            </span>
-
-            <h2 className="mt-9 font-['Space_Grotesk'] text-5xl font-semibold leading-[1.05] tracking-[-0.06em] md:text-8xl">
-              DON'T JUST
-              <br />
-
-              <span className="bg-gradient-to-r from-violet-300 via-white to-violet-500 bg-clip-text text-transparent">
-                FOLLOW
-              </span>
-
-              <br />
-
-              THE FUTURE.
-            </h2>
-
-            <p className="mx-auto mt-9 max-w-lg text-sm leading-7 text-white/40">
-              Create it. Challenge it. Make something people haven't
-              experienced before.
-            </p>
-
-          </motion.div>
-
-        </section>
-
-        {/* CONTACT */}
-
-        <section id="contact" className="px-6 py-32 md:px-12 md:py-40">
-
-          <div className="mx-auto max-w-[1440px]">
-
-            <span className="text-[10px] uppercase tracking-[0.3em] text-violet-300">
-              04 / Get in touch
-            </span>
-
-            <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
-
-              <div>
-
-                <h2 className="font-['Space_Grotesk'] text-6xl font-semibold leading-[1.05] tracking-[-0.07em] md:text-8xl">
-                  LET'S MAKE
-                  <br />
-
-                  <span className="text-violet-400">SOMETHING</span>
-
-                  <br />
-
-                  GREAT.
-                </h2>
-
-                <a
-                  href="mailto:hello@novastudio.com"
-                  className="group mt-10 inline-flex items-center gap-5 border-b border-violet-400/40 pb-4 text-lg text-white/80 transition hover:text-violet-300 md:text-2xl"
-                >
-                  hello@novastudio.com
-
-                  <ArrowUpRight
-                    size={23}
-                    className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-
-                </a>
-
-              </div>
-
-              <div className="flex flex-col gap-7 lg:pb-4">
-
-                <div>
-
-                  <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-white/30">
-                    Location
-                  </p>
-
-                  <p className="text-sm text-white/70">
-                    Yerevan, Armenia
-                    <br />
-                    Working Worldwide
-                  </p>
-
-                </div>
-
-                <div>
-
-                  <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-white/30">
-                    Availability
-                  </p>
-
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="h-2 w-2 rounded-full bg-violet-400" />
-                    Open for projects
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-
-      </main>
-
-      {/* FOOTER */}
-
-      <footer className="border-t border-white/10 px-6 py-9 md:px-12">
-
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 md:flex-row md:items-center">
-
-          <a
-            href="#home"
-            className="font-['Space_Grotesk'] text-2xl font-bold tracking-[0.16em]"
-          >
-            NOVA<span className="text-violet-400">.</span>
-          </a>
-
-          <p className="text-[10px] uppercase tracking-[0.15em] text-white/30">
-            © {new Date().getFullYear()} NOVA Studio. All rights reserved.
+        <div class="service-card">
+          <div class="service-icon">◈</div>
+          <h3>Web Design</h3>
+          <p>Beautiful, fast, responsive websites built to convert visitors and tell your story with clarity.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">◉</div>
+          <h3>Product Design</h3>
+          <p>User interfaces and experiences for apps and platforms that people genuinely enjoy using.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">▲</div>
+          <h3>Motion & 3D</h3>
+          <p>Animated illustrations, 3D visuals, and micro-interactions that bring digital products to life.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">◐</div>
+          <h3>Development</h3>
+          <p>Clean, performant front-end builds with modern frameworks — ready for production and scale.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">✺</div>
+          <h3>Creative Direction</h3>
+          <p>Strategic guidance to align your visual language with business goals and audience expectations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT THE STUDIO SECTION
+       ============================================ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-big-text">N°</div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-tag">About the Studio</span>
+          <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 20px;">
+            A small team with big ideas and sharper execution.
+          </h2>
+          <p style="color: var(--text-dim); font-size: 16px; margin-bottom: 16px;">
+            NOVA is an independent creative studio founded in 2021. We partner with founders, marketers and product teams to design brands and digital products that feel considered, confident, and unmistakably theirs.
+          </p>
+          <p style="color: var(--text-dim); font-size: 16px;">
+            We believe great design is a conversation — between form and function, between brand and audience. Every pixel, every word, every interaction is an opportunity to say something worth hearing.
           </p>
 
-          <div className="flex items-center gap-5">
-
-            <a href="#contact" aria-label="Instagram" className="text-white/40 transition hover:text-violet-300">
-              <Instagram size={17} />
-            </a>
-
-            <a href="#contact" aria-label="LinkedIn" className="text-white/40 transition hover:text-violet-300">
-              <Linkedin size={17} />
-            </a>
-
-            <a href="#contact" aria-label="Dribbble" className="text-white/40 transition hover:text-violet-300">
-              <Dribbble size={17} />
-            </a>
-
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-num">120+</div>
+              <div class="stat-label">Projects delivered</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">45</div>
+              <div class="stat-label">Happy clients</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">12</div>
+              <div class="stat-label">Design awards</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5y</div>
+              <div class="stat-label">Crafting stories</div>
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <a
-            href="#home"
-            className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/40 transition hover:text-white"
-          >
-            Back to top
-            <ArrowUpRight size={13} />
-          </a>
+  <!-- ============================================
+       FEATURES / BENEFITS SECTION
+       ============================================ -->
+  <section class="section" id="features" style="background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Why NOVA</span>
+        <h2>Built different. By design.</h2>
+        <p>Six reasons teams choose to work with us — and keep coming back.</p>
+      </div>
 
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-dot">01</div>
+          <h3>Senior-only team</h3>
+          <p>No juniors, no hand-offs. Every project is led by experienced designers and strategists.</p>
         </div>
 
-      </footer>
+        <div class="feature-card">
+          <div class="feature-dot">02</div>
+          <h3>Fast turnaround</h3>
+          <p>Most projects ship in 4–8 weeks. We move quickly without cutting corners.</p>
+        </div>
 
+        <div class="feature-card">
+          <div class="feature-dot">03</div>
+          <h3>Transparent pricing</h3>
+          <p>Fixed-scope proposals with clear milestones. No surprise invoices, ever.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-dot">04</div>
+          <h3>Strategy-first</h3>
+          <p>We start with "why" before we touch a single pixel. Design that solves real problems.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-dot">05</div>
+          <h3>Production-ready</h3>
+          <p>Deliverables built for dev handoff — clean Figma files, design tokens, and assets.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-dot">06</div>
+          <h3>Long-term partners</h3>
+          <p>80% of our clients return for a second project. We build relationships, not just websites.</p>
+        </div>
+      </div>
     </div>
-  );
-}
+  </section>
 
-export default App;
+  <!-- ============================================
+       CONTACT SECTION
+       ============================================ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="section-tag">Get in touch</span>
+          <h2>Let's build something remarkable.</h2>
+          <p>Have a project in mind? We'd love to hear about it. Drop us a line and we'll get back within 24 hours.</p>
 
+          <ul class="contact-list">
+            <li>
+              <div class="contact-icon">✉</div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">hello@novastudio.design</div>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">☎</div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">+1 (415) 555-0142</div>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">◎</div>
+              <div>
+                <div class="contact-label">Studio</div>
+                <div class="contact-value">San Francisco · Remote worldwide</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <h3>Send a message</h3>
+          <p>Tell us a little about your project.</p>
+
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@company.com" />
+          </div>
+
+          <div class="form-field">
+            <label for="message">Project details</label>
+            <textarea id="message" name="message" placeholder="Tell us about your project, timeline, and budget..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Send message →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-mark"></span>
+            NOVA<span style="color: var(--text-dim); font-weight: 400;">studio</span>
+          </a>
+          <p>An independent design studio crafting bold brands and digital experiences for ambitious teams.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Brand Identity</a></li>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Product Design</a></li>
+            <li><a href="#">Motion & 3D</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Process</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 NOVA Studio. All rights reserved.</div>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Dribbble">●</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
